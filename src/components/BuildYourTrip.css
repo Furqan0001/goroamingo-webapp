@@ -1,0 +1,316 @@
+
+.build-trip-section {
+  padding: 105px 32px;
+  background: #f3f7f6;
+  scroll-margin-top: 82px;
+}
+
+.build-trip-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* Section heading */
+
+.build-trip-heading {
+  max-width: 700px;
+  margin-bottom: 50px;
+}
+
+.build-trip-heading .section-eyebrow {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: #006b70;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.build-trip-heading h2 {
+  margin: 0 0 17px;
+  color: #102a36;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.build-trip-heading h2 span {
+  color: #006b70;
+}
+
+.build-trip-heading > p {
+  max-width: 570px;
+  margin: 0;
+  color: #526675;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Cards layout */
+
+.build-trip-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Individual card */
+
+.build-trip-card {
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e0e9e7;
+  border-radius: 15px;
+  box-shadow: 0 5px 18px rgba(16, 42, 54, 0.04);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.build-trip-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(16, 42, 54, 0.11);
+}
+
+/* Card image */
+
+.build-trip-image {
+  position: relative;
+  height: 205px;
+  overflow: hidden;
+  background: #dce9e6;
+}
+
+.build-trip-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 35, 36, 0.15),
+    transparent 45%,
+    rgba(7, 35, 36, 0.3)
+  );
+  pointer-events: none;
+}
+
+.build-trip-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.build-trip-card:hover .build-trip-image img {
+  transform: scale(1.06);
+}
+
+/* Number badge */
+
+.build-trip-number {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  color: #ffffff;
+  background: rgba(7, 59, 58, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+/* Image icon */
+
+.build-trip-image-icon {
+  position: absolute;
+  right: 16px;
+  bottom: 15px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background: rgba(7, 59, 58, 0.88);
+  border-radius: 50%;
+}
+
+/* Card content */
+
+.build-trip-card-content {
+  padding: 25px 22px 26px;
+}
+
+.build-trip-card h3 {
+  margin: 0 0 12px;
+  color: #102a36;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.build-trip-description {
+  min-height: 91px;
+  margin: 0 0 21px;
+  color: #526675;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Detail tags */
+
+.build-trip-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.build-trip-detail {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  color: #075c5b;
+  background: #eaf4f2;
+  border: 1px solid #d9ebe7;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Bottom CTA */
+
+.build-trip-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 55px;
+  padding: 40px 42px;
+  border-radius: 15px;
+  background: #073b3a;
+}
+
+.build-trip-cta-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #a7d6ce;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.build-trip-cta h3 {
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.build-trip-cta p {
+  margin: 0;
+  color: #d2e2df;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.build-trip-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 23px;
+  color: #073b3a;
+  background: #ffffff;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.build-trip-button:hover {
+  background: #e6f2f0;
+  transform: translateY(-2px);
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .build-trip-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .build-trip-description {
+    min-height: 65px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .build-trip-section {
+    padding: 70px 18px;
+    scroll-margin-top: 72px;
+  }
+
+  .build-trip-heading {
+    margin-bottom: 35px;
+  }
+
+  .build-trip-heading h2 {
+    font-size: 36px;
+  }
+
+  .build-trip-heading > p {
+    font-size: 14px;
+  }
+
+  .build-trip-steps {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .build-trip-image {
+    height: 210px;
+  }
+
+  .build-trip-card-content {
+    padding: 23px 21px;
+  }
+
+  .build-trip-card h3 {
+    font-size: 23px;
+  }
+
+  .build-trip-description {
+    min-height: auto;
+    font-size: 14px;
+  }
+
+  .build-trip-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-top: 35px;
+    padding: 29px 23px;
+  }
+
+  .build-trip-cta h3 {
+    font-size: 24px;
+  }
+
+  .build-trip-button {
+    width: 100%;
+  }
+}

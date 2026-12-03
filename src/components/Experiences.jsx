@@ -17,7 +17,7 @@ const experiences = [
     title: "Travel",
     description:
       "Explore Kashmir at your own pace, with journeys shaped around you.",
-    image: "public/images/experiences/travel.webp",
+    image: "images/experiences/travel.webp",
     icon: CarFront,
   },
   {
@@ -26,7 +26,7 @@ const experiences = [
     title: "Stays",
     description:
       "From lakeside houseboats to peaceful mountain retreats.",
-    image: "public/images/experiences/stays.webp",
+    image: "images/experiences/stays.webp",
     icon: BedDouble,
   },
   {
@@ -35,7 +35,7 @@ const experiences = [
     title: "Adventure",
     description:
       "Find your next thrill in the mountains, valleys and rivers.",
-    image: "public/images/experiences/adventure.webp",
+    image: "images/experiences/adventure.webp",
     icon: Mountain,
   },
   {
@@ -44,7 +44,7 @@ const experiences = [
     title: "Food",
     description:
       "Discover authentic Kashmiri flavours and local food traditions.",
-    image: "public/images/experiences/food.webp",
+    image: "images/experiences/food.webp",
     icon: Utensils,
   },
   {
@@ -53,7 +53,7 @@ const experiences = [
     title: "Culture",
     description:
       "Experience the stories, crafts and traditions of Kashmir.",
-    image: "public/images/experiences/culture.webp",
+    image: "images/experiences/culture.webp",
     icon: Drama,
   },
 ];

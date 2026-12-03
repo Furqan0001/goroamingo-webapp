@@ -39,7 +39,7 @@ function About() {
         <div className="about-main">
           <div className="about-image">
             <img
-              src="public/images/hero/dal-lake.webp"
+              src="images/hero/dal-lake.webp"
               alt="Beautiful landscape of Kashmir"
               loading="lazy"
             />

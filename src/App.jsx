@@ -6,6 +6,7 @@ import Experiences from "./components/Experiences";
 import BuildYourTrip from "./components/BuildYourTrip";
 import About from "./components/About";
 import Contact from "./components/Contact";
+import Footer from "./components/Footer";
 import "./App.css";
 
 function App() {
@@ -17,6 +18,7 @@ function App() {
       <BuildYourTrip />
       <About />
       <Contact />
+      <Footer />
     </>
   );
 }

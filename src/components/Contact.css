@@ -386,3 +386,40 @@
     gap: 20px;
   }
 }
+.submit-enquiry-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  margin-top: 12px;
+
+  background: #006B70;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+  box-shadow: 0 5px 14px rgba(0, 107, 112, 0.2);
+}
+
+.submit-enquiry-btn:hover:not(:disabled) {
+  background: #073B3A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 107, 112, 0.28);
+}
+
+.submit-enquiry-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submit-enquiry-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}

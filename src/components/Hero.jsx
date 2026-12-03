@@ -1,32 +1,31 @@
-
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./Hero.css";
 
 const slides = [
   {
-    image: "public/images/hero/dal-lake.webp",
+    image: "/images/hero/dal-lake.webp",
     location: "SRINAGAR, KASHMIR",
     title: "Where every journey",
     highlight: "feels magical.",
     description: "Discover the timeless beauty of Kashmir."
   },
   {
-    image: "public/images/hero/gulmarg.webp",
+    image: "/images/hero/gulmarg.webp",
     location: "GULMARG, KASHMIR",
     title: "Find your escape",
     highlight: "in the mountains.",
     description: "Experience breathtaking landscapes and mountain adventures."
   },
   {
-    image: "public/images/hero/pahalgam.webp",
+    image: "/images/hero/pahalgam.webp",
     location: "PAHALGAM, KASHMIR",
     title: "A little closer",
     highlight: "to nature.",
     description: "Explore peaceful valleys, rivers and unforgettable views."
   },
   {
-    image: "public/images/hero/sonamarg.webp",
+    image: "/images/hero/sonamarg.webp",
     location: "NISHAT, SRINAGAR",
     title: "Let the mountains",
     highlight: "take you away.",
@@ -49,13 +48,11 @@ function Hero() {
 
   useEffect(() => {
     const interval = setInterval(nextSlide, 5000);
-
     return () => clearInterval(interval);
   }, []);
 
   return (
-    <section className="hero">
-
+    <section id="home" className="hero">
       {/* Background Slides */}
       <div className="hero-background">
         {slides.map((slide, index) => (
@@ -101,7 +98,6 @@ function Hero() {
 
       {/* Slide Navigation */}
       <div className="hero-controls">
-
         <div className="hero-counter">
           <span>0{activeSlide + 1}</span>
           <div className="counter-line" />
@@ -131,14 +127,12 @@ function Hero() {
             <ChevronRight size={22} />
           </button>
         </div>
-
       </div>
 
       <div className="hero-scroll">
         <span>AI GENERATED IMAGES</span>
         <div />
       </div>
-
     </section>
   );
 }

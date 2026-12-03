@@ -11,37 +11,60 @@ import {
   Wallet,
 } from "lucide-react";
 import "./Contact.css";
+import { supabase } from "../lib/superbase.js";
 
 const CONTACT_EMAIL = "your-email@example.com";
 
 function Contact() {
-  const handleSubmit = (event) => {
-    event.preventDefault();
+ 
+const [isSubmitting, setIsSubmitting] = React.useState(false);
+const [submitMessage, setSubmitMessage] = React.useState("");
+const [submitError, setSubmitError] = React.useState(false);
 
-    const form = event.currentTarget;
-    const formData = new FormData(form);
+const handleSubmit = async (event) => {
+  event.preventDefault();
 
-    const subject = encodeURIComponent("New GoRoamingo Trip Enquiry");
+  const form = event.currentTarget;
+  const formData = new FormData(form);
 
-    const message = encodeURIComponent(`
-New Trip Enquiry
+  setIsSubmitting(true);
+  setSubmitMessage("");
+  setSubmitError(false);
 
-Name: ${formData.get("name")}
-Email: ${formData.get("email")}
-Phone: ${formData.get("phone")}
-
-Travel Start Date: ${formData.get("startDate")}
-Travel End Date: ${formData.get("endDate")}
-Number of Travellers: ${formData.get("travellers")}
-Budget: ${formData.get("budget")}
-
-Message:
-${formData.get("message")}
-    `);
-
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${message}`;
+  const enquiry = {
+    name: formData.get("name"),
+    email: formData.get("email"),
+    phone: formData.get("phone") || null,
+    start_date: formData.get("startDate"),
+    end_date: formData.get("endDate"),
+    travellers: formData.get("travellers"),
+    budget: formData.get("budget") || null,
+    message: formData.get("message") || null,
   };
+
+  try {
+    const { error } = await supabase
+      .from("trip_requests")
+      .insert([enquiry]);
+
+    if (error) throw error;
+
+    setSubmitMessage(
+      "Your enquiry has been submitted successfully! We'll get back to you soon."
+    );
+
+    form.reset();
+  } catch (error) {
+    console.error("Enquiry submission error:", error);
+    setSubmitError(true);
+    setSubmitMessage(
+      "Something went wrong. Please try again in a moment."
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
+};
+
 
   return (
     <section className="contact-section" id="contact">
@@ -124,6 +147,17 @@ ${formData.get("message")}
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
+              {submitMessage && (
+  <p
+    role="status"
+    style={{
+      color: submitError ? "#DC2626" : "#15803D",
+      marginBottom: "16px",
+    }}
+  >
+    {submitMessage}
+  </p>
+)}
 
               <div className="contact-field-row">
                 <div className="contact-field">
@@ -242,11 +276,14 @@ ${formData.get("message")}
                   placeholder="Tell us about your interests, preferred experiences or anything else we should know..."
                 ></textarea>
               </div>
-
-              <button type="submit" className="contact-submit">
-                Send your enquiry
-                <Send size={17} />
-              </button>
+<button
+  type="submit"
+  disabled={isSubmitting}
+  className="submit-enquiry-btn"
+>
+  <span>{isSubmitting ? "Submitting..." : "Send Enquiry"}</span>
+  {!isSubmitting && <ArrowUpRight size={20} />}
+</button>
 
               <p className="contact-form-footnote">
                 Your journey starts here. We'll use these details to

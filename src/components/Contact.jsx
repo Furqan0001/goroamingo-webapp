@@ -4,74 +4,130 @@ import {
   ArrowUpRight,
   Mail,
   MapPin,
-  Phone,
-  Send,
   CalendarDays,
   Users,
   Wallet,
 } from "lucide-react";
+import { Turnstile } from "@marsidev/react-turnstile";
 import "./Contact.css";
 import { supabase } from "../lib/superbase.js";
 
-const CONTACT_EMAIL = "your-email@example.com";
+function formatDateForInput(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function getTomorrowDate() {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  return formatDateForInput(date);
+}
+
+function getDayAfterDate(dateString) {
+  const date = new Date(`${dateString}T00:00:00`);
+  date.setDate(date.getDate() + 1);
+  return formatDateForInput(date);
+}
 
 function Contact() {
- 
-const [isSubmitting, setIsSubmitting] = React.useState(false);
-const [submitMessage, setSubmitMessage] = React.useState("");
-const [submitError, setSubmitError] = React.useState(false);
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
+  const [submitMessage, setSubmitMessage] = React.useState("");
+  const [submitError, setSubmitError] = React.useState(false);
+  const [startDate, setStartDate] = React.useState("");
+  const [turnstileToken, setTurnstileToken] = React.useState("");
 
-const handleSubmit = async (event) => {
-  event.preventDefault();
+  const turnstileRef = React.useRef(null);
 
-  const form = event.currentTarget;
-  const formData = new FormData(form);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-  setIsSubmitting(true);
-  setSubmitMessage("");
-  setSubmitError(false);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
-  const enquiry = {
-    name: formData.get("name"),
-    email: formData.get("email"),
-    phone: formData.get("phone") || null,
-    start_date: formData.get("startDate"),
-    end_date: formData.get("endDate"),
-    travellers: formData.get("travellers"),
-    budget: formData.get("budget") || null,
-    message: formData.get("message") || null,
+    const start = formData.get("startDate");
+    const end = formData.get("endDate");
+
+    if (end < start) {
+      setSubmitError(true);
+      setSubmitMessage(
+        "Your end date cannot be before your start date."
+      );
+      return;
+    }
+
+    if (!turnstileToken) {
+      setSubmitError(true);
+      setSubmitMessage(
+        "Please complete the security verification before submitting."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitMessage("");
+    setSubmitError(false);
+
+    const enquiry = {
+      name: formData.get("name"),
+      email: formData.get("email"),
+      phone: formData.get("phone") || null,
+      start_date: start,
+      end_date: end,
+      travellers: formData.get("travellers"),
+      budget: formData.get("budget") || null,
+      message: formData.get("message") || null,
+      turnstileToken,
+    };
+
+    try {
+      const { data, error } = await supabase.functions.invoke(
+        "submit-trip-enquiry",
+        {
+          body: enquiry,
+        }
+      );
+
+      if (error) throw error;
+
+      if (!data?.success) {
+        throw new Error(
+          data?.error || "Unable to submit your enquiry."
+        );
+      }
+
+      setSubmitMessage(
+        "Your enquiry has been submitted successfully! We'll get back to you soon."
+      );
+
+      form.reset();
+      setStartDate("");
+      setTurnstileToken("");
+      turnstileRef.current?.reset();
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+      setSubmitError(true);
+      setSubmitMessage(
+        "Something went wrong. Please try again in a moment."
+      );
+
+      setTurnstileToken("");
+      turnstileRef.current?.reset();
+    } finally {
+      setIsSubmitting(false);
+    }
   };
-
-  try {
-    const { error } = await supabase
-      .from("trip_requests")
-      .insert([enquiry]);
-
-    if (error) throw error;
-
-    setSubmitMessage(
-      "Your enquiry has been submitted successfully! We'll get back to you soon."
-    );
-
-    form.reset();
-  } catch (error) {
-    console.error("Enquiry submission error:", error);
-    setSubmitError(true);
-    setSubmitMessage(
-      "Something went wrong. Please try again in a moment."
-    );
-  } finally {
-    setIsSubmitting(false);
-  }
-};
-
 
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container">
 
         <div className="contact-heading">
-          <span className="section-eyebrow">LET'S PLAN SOMETHING SPECIAL</span>
+          <span className="section-eyebrow">
+            LET'S PLAN SOMETHING SPECIAL
+          </span>
 
           <h2>
             Your Kashmir story
@@ -143,21 +199,23 @@ const handleSubmit = async (event) => {
           <div className="contact-form-wrapper">
             <div className="contact-form-heading">
               <h3>Tell us about your trip</h3>
-              <p>Fill in a few details to help us understand your plans.</p>
+              <p>
+                Fill in a few details to help us understand your plans.
+              </p>
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
               {submitMessage && (
-  <p
-    role="status"
-    style={{
-      color: submitError ? "#DC2626" : "#15803D",
-      marginBottom: "16px",
-    }}
-  >
-    {submitMessage}
-  </p>
-)}
+                <p
+                  role="status"
+                  style={{
+                    color: submitError ? "#DC2626" : "#15803D",
+                    marginBottom: "16px",
+                  }}
+                >
+                  {submitMessage}
+                </p>
+              )}
 
               <div className="contact-field-row">
                 <div className="contact-field">
@@ -207,6 +265,11 @@ const handleSubmit = async (event) => {
                     id="contact-start-date"
                     name="startDate"
                     type="date"
+                    min={getTomorrowDate()}
+                    value={startDate}
+                    onChange={(event) =>
+                      setStartDate(event.target.value)
+                    }
                     required
                   />
                 </div>
@@ -217,6 +280,11 @@ const handleSubmit = async (event) => {
                     id="contact-end-date"
                     name="endDate"
                     type="date"
+                   min={
+  startDate
+    ? getDayAfterDate(startDate)
+    : getTomorrowDate()
+}
                     required
                   />
                 </div>
@@ -234,7 +302,9 @@ const handleSubmit = async (event) => {
                     defaultValue=""
                     required
                   >
-                    <option value="" disabled>Select travellers</option>
+                    <option value="" disabled>
+                      Select travellers
+                    </option>
                     <option value="1">1 traveller</option>
                     <option value="2">2 travellers</option>
                     <option value="3-4">3–4 travellers</option>
@@ -255,11 +325,21 @@ const handleSubmit = async (event) => {
                   >
                     <option value="">Select your budget</option>
                     <option value="Below ₹25,000">Below ₹25,000</option>
-                    <option value="₹25,000–₹50,000">₹25,000–₹50,000</option>
-                    <option value="₹50,000–₹1,00,000">₹50,000–₹1,00,000</option>
-                    <option value="₹1,00,000–₹2,00,000">₹1,00,000–₹2,00,000</option>
-                    <option value="Above ₹2,00,000">Above ₹2,00,000</option>
-                    <option value="Not decided yet">Not decided yet</option>
+                    <option value="₹25,000–₹50,000">
+                      ₹25,000–₹50,000
+                    </option>
+                    <option value="₹50,000–₹1,00,000">
+                      ₹50,000–₹1,00,000
+                    </option>
+                    <option value="₹1,00,000–₹2,00,000">
+                      ₹1,00,000–₹2,00,000
+                    </option>
+                    <option value="Above ₹2,00,000">
+                      Above ₹2,00,000
+                    </option>
+                    <option value="Not decided yet">
+                      Not decided yet
+                    </option>
                   </select>
                 </div>
               </div>
@@ -276,20 +356,34 @@ const handleSubmit = async (event) => {
                   placeholder="Tell us about your interests, preferred experiences or anything else we should know..."
                 ></textarea>
               </div>
-<button
-  type="submit"
-  disabled={isSubmitting}
-  className="submit-enquiry-btn"
->
-  <span>{isSubmitting ? "Submitting..." : "Send Enquiry"}</span>
-  {!isSubmitting && <ArrowUpRight size={20} />}
-</button>
+
+              {/* Cloudflare Turnstile verification */}
+
+              <div className="turnstile-wrapper">
+                <Turnstile
+                  ref={turnstileRef}
+                  siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                  onSuccess={(token) => setTurnstileToken(token)}
+                  onExpire={() => setTurnstileToken("")}
+                  onError={() => setTurnstileToken("")}
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting || !turnstileToken}
+                className="submit-enquiry-btn"
+              >
+                <span>
+                  {isSubmitting ? "Submitting..." : "Send Enquiry"}
+                </span>
+                {!isSubmitting && <ArrowUpRight size={20} />}
+              </button>
 
               <p className="contact-form-footnote">
                 Your journey starts here. We'll use these details to
                 understand your travel preferences.
               </p>
-
             </form>
           </div>
 

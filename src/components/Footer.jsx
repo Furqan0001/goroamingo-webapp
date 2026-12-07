@@ -18,9 +18,9 @@ import {
   FaWhatsapp,
 } from "react-icons/fa6";
 
+import { Link } from "react-router-dom";
 import "./Footer.css";
 
-// Add your actual contact details and social URLs here
 const contactDetails = {
   email: "",
   phone: "",
@@ -37,6 +37,14 @@ const socialLinks = [
   { name: "Pinterest", icon: FaPinterestP, url: "https://pinterest.com/" },
 ];
 
+const experienceLinks = [
+  { name: "Travel", path: "/experiences/travel" },
+  { name: "Stays", path: "/experiences/stays" },
+  { name: "Adventure", path: "/experiences/adventure" },
+  { name: "Food", path: "/experiences/food" },
+  { name: "Culture", path: "/experiences/culture" },
+];
+
 function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -49,9 +57,9 @@ function Footer() {
 
           {/* Brand */}
           <div className="footer-brand">
-            <a href="#home" className="footer-logo">
+            <Link to="/" className="footer-logo">
               GoRoamingo<span>.</span>
-            </a>
+            </Link>
 
             <p className="footer-description">
               Kashmir, the way you want to experience it.
@@ -61,23 +69,23 @@ function Footer() {
             </p>
 
             <div className="footer-socials">
-  {socialLinks.map((social) => {
-    const Icon = social.icon;
+              {socialLinks.map((social) => {
+                const Icon = social.icon;
 
-    return (
-      <a
-        key={social.name}
-        href={social.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={social.name}
-        title={social.name}
-      >
-        <Icon size={19} />
-      </a>
-    );
-  })}
-</div>
+                return (
+                  <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    title={social.name}
+                  >
+                    <Icon size={19} />
+                  </a>
+                );
+              })}
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -85,11 +93,11 @@ function Footer() {
             <h3>Explore</h3>
 
             <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#experiences">Experiences</a></li>
-              <li><a href="#build-your-trip">Build Your Trip</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#contact">Contact Us</a></li>
+              <li><Link to="/">Home</Link></li>
+              <li><Link to="/#experiences">Experiences</Link></li>
+              <li><Link to="/#build-your-trip">Build Your Trip</Link></li>
+              <li><Link to="/#about">About Us</Link></li>
+              <li><Link to="/#contact">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -98,11 +106,13 @@ function Footer() {
             <h3>Experiences</h3>
 
             <ul>
-              <li><a href="#experiences">Travel</a></li>
-              <li><a href="#experiences">Stays</a></li>
-              <li><a href="#experiences">Adventure</a></li>
-              <li><a href="#experiences">Food</a></li>
-              <li><a href="#experiences">Culture</a></li>
+              {experienceLinks.map((experience) => (
+                <li key={experience.path}>
+                  <Link to={experience.path}>
+                    {experience.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -147,33 +157,36 @@ function Footer() {
               <span>{contactDetails.location}</span>
             </div>
 
-            <a href="#contact" className="footer-contact-cta">
+            <a href="https://wa.me/91YOURNUMBER"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-contact-item"
+            >
+              <FaWhatsapp size={19} />
+              <span>Chat with us on WhatsApp</span>
+            </a>
+
+            <Link to="/#contact" className="footer-contact-cta">
               Plan your experience
               <ArrowUpRight size={16} />
-            </a>
+            </Link>
           </div>
-          <a
-  href="https://wa.me/91YOURNUMBER"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="footer-contact-item"
->
-  <FaWhatsapp size={19} />
-  <span>Chat with us on WhatsApp</span>
-</a>
+
         </div>
 
         {/* Newsletter / CTA */}
         <div className="footer-cta">
           <div>
             <h3>Ready to experience Kashmir differently?</h3>
-            <p>Tell us what you love. We'll help you plan the journey.</p>
+            <p>
+              Tell us what you love. We'll help you plan the journey.
+            </p>
           </div>
 
-          <a href="#build-your-trip" className="footer-cta-button">
+          <Link to="/#contact" className="footer-cta-button">
             Start Planning
             <Send size={16} />
-          </a>
+          </Link>
         </div>
 
         {/* Bottom Footer */}
@@ -183,13 +196,13 @@ function Footer() {
           </p>
 
           <div className="footer-legal-links">
-            <a href="#contact">Privacy Policy</a>
-            <a href="#contact">Terms & Conditions</a>
+            <Link to="/#contact">Privacy Policy</Link>
+            <Link to="/#contact">Terms & Conditions</Link>
           </div>
 
-          <a href="#home" className="footer-back-top">
+          <Link to="/" className="footer-back-top">
             Back to top ↑
-          </a>
+          </Link>
         </div>
 
       </div>

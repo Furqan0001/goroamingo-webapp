@@ -85,14 +85,12 @@ function Hero() {
         <p>{slides[activeSlide].description}</p>
 
         <div className="hero-actions">
-          <a href="#destinations" className="hero-primary-btn">
+          <a href="/explore-kashmir" className="hero-primary-btn">
             Explore Kashmir
             <ChevronRight size={18} />
           </a>
 
-          <a href="#packages" className="hero-secondary-btn">
-            Discover Packages
-          </a>
+         
         </div>
       </div>
 

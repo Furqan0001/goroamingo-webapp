@@ -1,0 +1,1053 @@
+
+.explore-kashmir {
+  background: #fff;
+  color: #202820;
+  overflow: hidden;
+}
+
+.explore-container {
+  width: min(1200px, 90%);
+  margin: 0 auto;
+}
+
+/* HERO */
+
+.explore-hero {
+  min-height: 680px;
+  height: 82vh;
+  max-height: 850px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 30, 23, 0.78) 0%,
+      rgba(15, 30, 23, 0.48) 50%,
+      rgba(15, 30, 23, 0.12) 100%
+    ),
+    url("/images/explore-kashmir-hero.jpg")
+    center 48% / cover no-repeat;
+  color: #fff;
+}
+
+.explore-hero {
+  color: #ffffff;
+}
+
+.explore-hero h1 {
+  color: #ffffff;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.65);
+}
+
+.explore-hero p {
+  color: #fff8e9;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.explore-hero .hero-eyebrow {
+  color: #f5d98b;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+.explore-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 28, 22, 0.78) 0%,
+    rgba(12, 28, 22, 0.45) 48%,
+    rgba(12, 28, 22, 0.08) 100%
+  );
+}
+
+.explore-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 40px;
+}
+
+.explore-eyebrow,
+.explore-section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+.explore-eyebrow {
+  color: #e4d5a8;
+  margin-bottom: 24px;
+}
+
+.explore-hero h1 {
+  max-width: 760px;
+  font-size: clamp(48px, 7vw, 86px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -3px;
+  margin: 0 0 25px;
+}
+
+.explore-hero-content > p {
+  max-width: 540px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 34px;
+}
+
+.explore-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 24px;
+  background: #e4d5a8;
+  color: #26362c;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.explore-hero-button:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+.explore-hero-bottom {
+  position: absolute;
+  z-index: 1;
+  bottom: 30px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* INTRODUCTION */
+
+.explore-intro {
+  padding: 110px 0;
+}
+
+.explore-intro-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.explore-section-label {
+  color: #a27c48;
+  margin-bottom: 22px;
+}
+
+.explore-intro h2,
+.explore-section-heading h2,
+.explore-placeholder h2 {
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.explore-intro-grid > p {
+  color: #6b716b;
+  font-size: 15px;
+  line-height: 2;
+  margin: 0;
+}
+
+/* DISCOVER CATEGORIES */
+
+.explore-places {
+  padding: 100px 0;
+  background: #f7f7f3;
+}
+
+.explore-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 50px;
+}
+
+.explore-section-heading > p {
+  max-width: 380px;
+  color: #747a73;
+  line-height: 1.8;
+  margin: 0 0 5px;
+}
+
+.explore-category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.explore-category-card {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 30px 24px;
+  background: #fff;
+  border: 1px solid #ecece6;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #26352b;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.explore-category-card > svg {
+  color: #a27c48;
+  margin-bottom: 30px;
+}
+
+.explore-category-card h3 {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.explore-category-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #747a73;
+  margin: 0 0 22px;
+}
+
+.explore-category-card span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9a7442;
+}
+
+.explore-category-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(28, 42, 32, 0.08);
+}
+
+/* PLACEHOLDER SECTIONS */
+
+.explore-placeholder {
+  padding: 100px 0;
+  border-bottom: 1px solid #eeeeea;
+}
+
+.explore-placeholder p {
+  color: #747a73;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+/* POPULAR DESTINATIONS */
+.explore-popular {
+  padding: 110px 0;
+  background: #fff;
+}
+
+.explore-destination-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.explore-destination-card {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #fff;
+  background: #354b3e;
+  isolation: isolate;
+}
+
+.destination-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.7s ease;
+}
+
+.destination-srinagar .destination-image {
+  background-image: url("/images/places/srinagar.jpeg");
+}
+
+.destination-gulmarg .destination-image {
+  background-image: url("/images/places/gulmarg.jpeg");
+}
+
+.destination-pahalgam .destination-image {
+  background-image: url("/images/places/pahalgam.jpeg");
+}
+
+.destination-sonamarg .destination-image {
+  background-image: url("/images/places/sonamarg.jpeg");
+}
+
+.explore-destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 20, 15, 0.05) 10%,
+    rgba(10, 20, 15, 0.25) 45%,
+    rgba(10, 20, 15, 0.88) 100%
+  );
+}
+.explore-destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.45) 35%,
+    transparent 70%
+  );
+  z-index: 1;
+  pointer-events: none;
+}
+
+.destination-content {
+  position: absolute;
+  z-index: 2;
+  color: #ffffff;
+}
+
+.destination-content h3,
+.destination-content p,
+.destination-content span {
+  color: #ffffff !important;
+}
+
+.destination-content {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 30px;
+}
+
+.destination-content > span {
+  display: block;
+  color: #e4d5a8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.destination-content h3 {
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin: 0 0 10px;
+  color: #ffffff !important;
+}
+
+.destination-content p {
+  max-width: 430px;
+  color: rgba(255,255,255,.88);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 24px;
+}
+
+.destination-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 17px;
+  border-top: 1px solid rgba(255,255,255,.35);
+}
+
+.destination-meta span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.destination-meta svg {
+  color: #e4d5a8;
+}
+
+.explore-destination-card:hover .destination-image {
+  transform: scale(1.06);
+}
+
+
+/* OFFBEAT ESCAPES */
+.explore-offbeat {
+  padding: 110px 0;
+  background: #f3f1e9;
+}
+
+.offbeat-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+
+.offbeat-heading h2 {
+  max-width: 650px;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin: 0;
+}
+
+.offbeat-heading > p {
+  max-width: 380px;
+  color: #747a73;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 5px;
+}
+
+.offbeat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.offbeat-card {
+  min-width: 0;
+  background: #fff;
+  border-radius: 7px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(35, 43, 33, .04);
+}
+
+.offbeat-image {
+  height: 250px;
+  background-color: #d5d9cf;
+  background-size: cover;
+  background-position: center;
+  transition: transform .6s ease;
+}
+
+.offbeat-card:hover .offbeat-image {
+  transform: scale(1.04);
+}
+
+.offbeat-doodhpathri .offbeat-image {
+  background-image: url("/images/places/doodhpathri.jpeg");
+}
+
+.offbeat-yusmarg .offbeat-image {
+  background-image: url("/images/places/yusmarg.jpeg ");
+}
+
+.offbeat-aharbal .offbeat-image {
+  background-image: url("/images/places/aharbal.jpeg");
+}
+
+.offbeat-daksum .offbeat-image {
+  background-image: url("/images/places/daksum.jpeg");
+}
+
+.offbeat-info {
+  padding: 23px 20px 25px;
+}
+
+.offbeat-info > span {
+  color: #a27c48;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.offbeat-info h3 {
+  color: #26352b;
+  font-size: 23px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.offbeat-info p {
+  min-height: 70px;
+  color: #747a73;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 17px;
+}
+
+.offbeat-info small {
+  display: block;
+  padding-top: 13px;
+  border-top: 1px solid #ecece6;
+  color: #8b8e86;
+  font-size: 10px;
+  letter-spacing: .5px;
+}
+
+.offbeat-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 780px;
+  margin: 38px auto 0;
+  padding: 19px 22px;
+  background: rgba(255,255,255,.65);
+  border: 1px solid #e7e4d9;
+  border-radius: 6px;
+  color: #8a744d;
+}
+
+.offbeat-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.offbeat-note p {
+  color: #73776f;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* KASHMIR BY SEASON */
+.explore-seasons {
+  padding: 110px 0;
+  background: #fff;
+}
+
+.season-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.season-image {
+  width: 100%;
+  height: 240px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: block;
+}
+
+.season-image {
+  min-height: 320px;
+  background-size: cover;
+  background-position: center;
+  transition: transform .6s ease;
+}
+
+.season-card:hover .season-image {
+  transform: scale(1.04);
+}
+
+.season-spring .season-image {
+  background-image: url("/images/seasons/spring.jpeg");
+}
+
+.season-summer .season-image {
+  background-image: url("/images/seasons/summer.jpeg");
+}
+
+.season-autumn .season-image {
+  background-image: url("/images/seasons/autumn.jpeg");
+}
+
+.season-winter .season-image {
+  background-image: url("/images/seasons/winter.jpeg");
+}
+
+.season-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 27px 24px;
+}
+
+.season-content > span {
+  color: #a27c48;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.season-content h3 {
+  color: #26352b;
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -1px;
+  margin: 13px 0 5px;
+}
+
+.season-tagline {
+  color: #8c7653;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 16px;
+}
+
+.season-content > p:not(.season-tagline) {
+  color: #747a73;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 22px;
+}
+
+.season-details {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid #ecece6;
+  width: 100%;
+}
+
+.season-details strong {
+  display: block;
+  color: #26352b;
+  font-size: 10px;
+  margin-bottom: 7px;
+}
+
+.season-details span {
+  color: #8b8e86;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.season-footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 850px;
+  margin: 38px auto 0;
+  padding: 20px 22px;
+  background: #f7f7f3;
+  border-radius: 6px;
+  color: #a27c48;
+}
+
+.season-footnote svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.season-footnote p {
+  color: #747a73;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+
+/* PEOPLE & HOSPITALITY */
+.explore-hospitality {
+  padding: 110px 0;
+  background: #f7f7f3;
+}
+
+.hospitality-heading {
+  max-width: 700px;
+  margin-bottom: 55px;
+}
+
+.hospitality-heading h2 {
+  max-width: 650px;
+  font-size: clamp(36px, 4.5vw, 54px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -1.8px;
+  margin: 0 0 18px;
+}
+
+.hospitality-heading > p {
+  max-width: 540px;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.hospitality-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: stretch;
+}
+
+.hospitality-photo {
+  min-height: 570px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background:
+    linear-gradient(0deg, rgba(15, 25, 19, .8), transparent 55%),
+    url("/images/hospitality/kahwa.jpeg")
+    center / cover no-repeat,
+    #586b52;
+}
+
+.hospitality-photo-caption {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 35px;
+  color: #fff;
+}
+
+.hospitality-photo-caption span {
+  color: #e4d5a8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hospitality-photo-caption h3 {
+  max-width: 400px;
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 600;
+  margin: 12px 0 0;
+  color:white
+}
+
+.hospitality-stories {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hospitality-story {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 20px;
+  padding: 27px 0;
+  border-bottom: 1px solid #e5e5dc;
+}
+
+.hospitality-story:first-child {
+  padding-top: 0;
+}
+
+.hospitality-number {
+  color: #a27c48;
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 4px;
+}
+
+.hospitality-story h3 {
+  color: #26352b;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.hospitality-story p {
+  color: #747a73;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.hospitality-quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 55px;
+  padding: 28px;
+  background: #ecebe2;
+  border-radius: 6px;
+  color: #a27c48;
+}
+
+.hospitality-quote p {
+  color: #49554a;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  margin: 0;
+}
+
+/* BUILD YOUR KASHMIR JOURNEY */
+.explore-journey {
+  min-height: 490px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  background:
+    url("/images/explore-kashmir-cta.jpeg")
+    center 48% / cover no-repeat,
+    #344c3e;
+  color: #fff;
+}
+
+.explore-journey-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 32, 23, .72);
+}
+
+.explore-journey-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 85px;
+  padding-bottom: 85px;
+}
+
+.explore-journey-content > span {
+  color: #e4d5a8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.explore-journey-content h2 {
+  max-width: 850px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -2px;
+  margin: 20px 0;
+  color: white;
+}
+
+.explore-journey-content > p {
+  max-width: 580px;
+  color: rgba(255,255,255,.85);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 30px;
+}
+
+.explore-journey-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 25px;
+  background: #e4d5a8;
+  color: #26362c;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s ease;
+}
+
+.explore-journey-button:hover {
+  background: #fff;
+  transform: translateY(-3px);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .explore-category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .explore-intro-grid {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-container {
+    width: 88%;
+  }
+
+  .explore-hero {
+    min-height: 620px;
+    height: 78vh;
+    background-position: 58% center;
+  }
+
+  .explore-hero h1 {
+    font-size: 48px;
+    letter-spacing: -2px;
+  }
+
+  .explore-hero-content > p {
+    font-size: 14px;
+  }
+
+  .explore-hero-bottom {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .explore-intro,
+  .explore-places,
+  .explore-placeholder {
+    padding: 70px 0;
+  }
+
+  .explore-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .explore-intro h2,
+  .explore-section-heading h2,
+  .explore-placeholder h2 {
+    font-size: 34px;
+  }
+
+  .explore-section-heading {
+    display: block;
+    margin-bottom: 32px;
+  }
+
+  .explore-section-heading > p {
+    margin-top: 15px;
+  }
+
+  .explore-category-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .explore-category-card {
+    min-height: 220px;
+  }
+  .explore-popular {
+  padding: 70px 0;
+}
+
+.explore-destination-grid {
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.explore-destination-card {
+  min-height: 390px;
+}
+
+.destination-content {
+  left: 22px;
+  right: 22px;
+  bottom: 22px;
+}
+
+.destination-content h3 {
+  font-size: 32px;
+}
+.offbeat-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+.explore-offbeat {
+  padding: 70px 0;
+}
+
+.offbeat-heading {
+  display: block;
+  margin-bottom: 30px;
+}
+
+.offbeat-heading > p {
+  margin-top: 15px;
+}
+
+.offbeat-grid {
+  grid-template-columns: 1fr;
+}
+
+.offbeat-image {
+  height: 230px;
+}
+
+.offbeat-info p {
+  min-height: auto;
+}
+.season-grid {
+  grid-template-columns: 1fr;
+}
+.explore-seasons {
+  padding: 70px 0;
+}
+
+.season-card {
+  grid-template-columns: 1fr;
+}
+
+.season-image {
+  min-height: 220px;
+}
+
+.season-content {
+  min-height: 260px;
+  padding: 24px;
+}
+.hospitality-feature {
+  gap: 35px;
+}
+.explore-hospitality {
+  padding: 70px 0;
+}
+
+.hospitality-heading {
+  margin-bottom: 35px;
+}
+
+.hospitality-feature {
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+.hospitality-photo {
+  min-height: 430px;
+}
+
+.hospitality-photo-caption {
+  left: 22px;
+  right: 22px;
+  bottom: 25px;
+}
+
+.hospitality-photo-caption h3 {
+  font-size: 29px;
+}
+
+.hospitality-story {
+  gap: 12px;
+  padding: 22px 0;
+}
+
+.hospitality-quote {
+  margin-top: 35px;
+  padding: 22px 16px;
+}
+.explore-journey {
+  min-height: 440px;
+}
+
+.explore-journey-content {
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.explore-journey-content h2 {
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+}

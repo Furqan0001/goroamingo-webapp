@@ -1,32 +1,75 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  // Scroll to homepage sections when navigating from detail pages
+  useEffect(() => {
+    if (location.pathname === "/" && location.hash) {
+      const sectionId = decodeURIComponent(location.hash.slice(1));
+
+      requestAnimationFrame(() => {
+        document.getElementById(sectionId)?.scrollIntoView({
+          behavior: "smooth",
+        });
+      });
+    }
+  }, [location.pathname, location.hash]);
+
+  const closeMenu = () => setMenuOpen(false);
 
   return (
     <nav className="navbar">
       <div className="nav-container">
 
         {/* Logo */}
-     <a href="/" className="nav-logo">
-  <img src="/logo.webp" alt="GoRoamingo" />
-</a>
+        <Link to="/" className="nav-logo" onClick={closeMenu}>
+          <img src="/logo.webp" alt="GoRoamingo" />
+        </Link>
 
         {/* Navigation Links */}
         <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li><a href="/">Home</a></li>
-          <li><a href="#experiences">Experiences</a></li>
-          <li><a  href="#build-your-trip">Build Your Trip</a></li>
-          <li><a href="#about">About Us</a></li>
-          <li><a href="#contact">Contact Us</a></li>
+          <li>
+            <Link to="/" onClick={closeMenu}>Home</Link>
+          </li>
+
+          <li>
+            <Link to="/#experiences" onClick={closeMenu}>
+              Experiences
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/#build-your-trip" onClick={closeMenu}>
+              Build Your Trip
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/#about" onClick={closeMenu}>
+              About Us
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/#contact" onClick={closeMenu}>
+              Contact Us
+            </Link>
+          </li>
         </ul>
 
         {/* CTA */}
-        <a href="#packages" className="nav-button">
+        <Link
+          to="/explore-kashmir"
+          className="nav-button"
+          onClick={closeMenu}
+        >
           Explore Kashmir
-        </a>
+        </Link>
 
         {/* Mobile Menu */}
         <button

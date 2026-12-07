@@ -1,5 +1,12 @@
 
-import React from "react";
+import React, { useEffect } from "react";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import Experiences from "./components/Experiences";
@@ -7,19 +14,68 @@ import BuildYourTrip from "./components/BuildYourTrip";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import ExploreKashmir from "./pages/ExploreKashmir";
+import ExperienceDetail from "./pages/ExperienceDetail";
 import "./App.css";
 
-function App() {
+function Home() {
   return (
     <>
-      <Navbar />
       <Hero />
       <Experiences />
       <BuildYourTrip />
       <About />
       <Contact />
+    </>
+  );
+}
+
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function AppContent() {
+  return (
+    <>
+      <ScrollToTop />
+      <Navbar />
+
+     
+<Routes>
+  <Route path="/" element={<Home />} />
+
+  <Route
+    path="/explore-kashmir"
+    element={<ExploreKashmir />}
+  />
+
+  <Route
+    path="/experiences/:id"
+    element={<ExperienceDetail />}
+  />
+
+  <Route path="*" element={<Home />} />
+</Routes>
+
+
       <Footer />
     </>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   );
 }
 

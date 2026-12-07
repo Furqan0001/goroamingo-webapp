@@ -8,6 +8,7 @@ import {
   Utensils,
   Drama,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 import "./Experiences.css";
 
 const experiences = [
@@ -84,13 +85,12 @@ function Experiences() {
             const Icon = experience.icon;
 
             return (
-              <article
-                className="experience-card"
-                key={experience.id}
-                style={{
-                  backgroundImage: `url(${experience.image})`,
-                }}
-              >
+             <Link
+  to={`/experiences/${experience.id}`}
+  className="experience-card"
+  key={experience.id}
+  style={{ backgroundImage: `url(${experience.image})` }}
+>
                 <div className="experience-overlay"></div>
 
                 <div className="experience-top">
@@ -107,15 +107,15 @@ function Experiences() {
                   <h3>{experience.title}</h3>
                   <p>{experience.description}</p>
 
-                  <a
-                    href={`#build-your-trip`}
+                  <span
+                    to={`/experiences/${experience.id}`}
                     className="experience-link"
                   >
                     Explore experience
                     <ArrowUpRight size={18} />
-                  </a>
+                  </span>
                 </div>
-              </article>
+              </Link>
             );
           })}
         </div>
@@ -124,7 +124,7 @@ function Experiences() {
           <p>
             Your interests. Your choices. Your Kashmir.
           </p>
-          <a href="#build-your-trip">
+          <a href="#contact">
             Build your own trip
             <ArrowUpRight size={18} />
           </a>

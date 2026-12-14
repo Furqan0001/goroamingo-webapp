@@ -213,7 +213,7 @@ function Contact() {
                     marginBottom: "16px",
                   }}
                 >
-                  {submitMessage}
+                  
                 </p>
               )}
 
@@ -375,7 +375,11 @@ function Contact() {
                 className="submit-enquiry-btn"
               >
                 <span>
-                  {isSubmitting ? "Submitting..." : "Send Enquiry"}
+                  {submitMessage
+  ? "Enquiry Sent ✓"
+  : isSubmitting
+    ? "Submitting..."
+    : "Send Enquiry"}
                 </span>
                 {!isSubmitting && <ArrowUpRight size={20} />}
               </button>

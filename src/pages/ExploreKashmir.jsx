@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import "./ExploreKashmir.css";
+import { Link } from "react-router-dom";
 
 function ExploreKashmir() {
   return (
@@ -147,23 +148,31 @@ function ExploreKashmir() {
     </div>
 
     <div className="explore-destination-grid">
-      <article className="explore-destination-card destination-srinagar">
-        <div className="destination-image" />
-        <div className="destination-content">
-          <span>THE HEART OF KASHMIR</span>
-          <h3>Srinagar</h3>
-          <p>
-            Dal Lake, Mughal gardens, old city lanes and
-            the timeless charm of houseboat life.
-          </p>
-          <div className="destination-meta">
-            <span>LAKES · GARDENS · HERITAGE</span>
-            <ArrowRight size={19} />
-          </div>
-        </div>
-      </article>
+      <Link
+  to="/places/srinagar"
+  className="explore-destination-card destination-srinagar"
+>
+  <div className="destination-image" />
 
-      <article className="explore-destination-card destination-gulmarg">
+  <div className="destination-content">
+    <span>THE HEART OF KASHMIR</span>
+    <h3>Srinagar</h3>
+    <p>
+      Dal Lake, Mughal gardens, old city lanes and
+      the timeless charm of houseboat life.
+    </p>
+
+    <div className="destination-meta">
+      <span>LAKES · GARDENS · HERITAGE</span>
+      <ArrowRight size={19} />
+    </div>
+  </div>
+</Link>
+      
+      <Link
+  to="/places/gulmarg"
+  className="explore-destination-card destination-gulmarg"
+>
         <div className="destination-image" />
         <div className="destination-content">
           <span>THE MEADOW OF FLOWERS</span>
@@ -177,9 +186,12 @@ function ExploreKashmir() {
             <ArrowRight size={19} />
           </div>
         </div>
-      </article>
+      </Link>
 
-      <article className="explore-destination-card destination-pahalgam">
+      <Link
+  to="/places/pahalgam"
+  className="explore-destination-card destination-pahalgam"
+>
         <div className="destination-image" />
         <div className="destination-content">
           <span>WHERE NATURE SLOWS DOWN</span>
@@ -193,9 +205,12 @@ function ExploreKashmir() {
             <ArrowRight size={19} />
           </div>
         </div>
-      </article>
+      </Link>
 
-      <article className="explore-destination-card destination-sonamarg">
+     <Link
+  to="/places/sonamarg"
+  className="explore-destination-card destination-sonamarg"
+>
         <div className="destination-image" />
         <div className="destination-content">
           <span>THE GOLDEN MEADOW</span>
@@ -209,7 +224,7 @@ function ExploreKashmir() {
             <ArrowRight size={19} />
           </div>
         </div>
-      </article>
+      </Link>
     </div>
   </div>
 </section>

@@ -14,8 +14,13 @@ import BuildYourTrip from "./components/BuildYourTrip";
 import About from "./components/About";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+
 import ExploreKashmir from "./pages/ExploreKashmir";
 import ExperienceDetail from "./pages/ExperienceDetail";
+import PlaceDetail from "./pages/PlaceDetail";
+import TermsAndConditions from "./pages/Legal/TermsAndConditions";
+import PrivacyPolicy from "./pages/Legal/PrivacyPolicy";
+
 import "./App.css";
 
 function Home() {
@@ -46,25 +51,39 @@ function AppContent() {
   return (
     <>
       <ScrollToTop />
+
       <Navbar />
 
-     
-<Routes>
-  <Route path="/" element={<Home />} />
+      <Routes>
+        <Route path="/" element={<Home />} />
 
-  <Route
-    path="/explore-kashmir"
-    element={<ExploreKashmir />}
-  />
+        <Route
+          path="/explore-kashmir"
+          element={<ExploreKashmir />}
+        />
 
-  <Route
-    path="/experiences/:id"
-    element={<ExperienceDetail />}
-  />
+        <Route
+          path="/experiences/:id"
+          element={<ExperienceDetail />}
+        />
 
-  <Route path="*" element={<Home />} />
-</Routes>
+        <Route
+          path="/places/:slug"
+          element={<PlaceDetail />}
+        />
 
+        <Route path="*" element={<Home />} />
+        <Route
+  path="/privacy-policy"
+  element={<PrivacyPolicy />}
+/>
+
+        <Route
+  path="/terms-and-conditions"
+  element={<TermsAndConditions />}
+  
+/>
+      </Routes>
 
       <Footer />
     </>

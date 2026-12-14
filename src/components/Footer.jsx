@@ -196,8 +196,12 @@ function Footer() {
           </p>
 
           <div className="footer-legal-links">
-            <Link to="/#contact">Privacy Policy</Link>
-            <Link to="/#contact">Terms & Conditions</Link>
+            <Link to="/privacy-policy">
+  Privacy Policy
+</Link>
+            <Link to="/terms-and-conditions">
+  Terms & Conditions
+</Link>
           </div>
 
           <Link to="/" className="footer-back-top">

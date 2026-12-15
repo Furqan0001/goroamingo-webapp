@@ -3,9 +3,13 @@ import React, { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import "./Navbar.css";
 
+
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
+const isEventsPage = location.pathname === "/events";
+
+
 
   // Scroll to homepage sections when navigating from detail pages
   useEffect(() => {
@@ -22,8 +26,9 @@ function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+
   return (
-    <nav className="navbar">
+    <nav className={`navbar ${isEventsPage ? "navbar-transparent" : ""}`}>
       <div className="nav-container">
 
         {/* Logo */}
@@ -40,6 +45,12 @@ function Navbar() {
           <li>
             <Link to="/#experiences" onClick={closeMenu}>
               Experiences
+            </Link>
+          </li>
+
+          <li>
+            <Link to="/events" onClick={closeMenu}>
+              Events
             </Link>
           </li>
 

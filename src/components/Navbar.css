@@ -154,3 +154,67 @@
   width: auto;
   object-fit: contain;
 }
+
+
+/* =================================
+   EVENTS PAGE - TRANSPARENT NAVBAR
+================================= */
+
+.navbar.navbar-transparent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  z-index: 1000;
+  transition: background 0.35s ease,
+              backdrop-filter 0.35s ease,
+              box-shadow 0.35s ease;
+}
+
+/* Hover glass effect */
+.navbar.navbar-transparent:hover {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Navigation text */
+.navbar.navbar-transparent .nav-links li a {
+  color: #fffaf0 !important;
+}
+
+.navbar.navbar-transparent:hover .nav-links li a {
+  color: #252820 !important;
+}
+
+.navbar.navbar-transparent:hover .menu-toggle {
+  color: #252820 !important;
+}
+
+/* CTA */
+.navbar.navbar-transparent .nav-button {
+  background: #e4c99b;
+  color: #20221e !important;
+}
+
+.navbar.navbar-transparent .nav-button:hover {
+  background: #f1dfbd;
+}
+
+/* Mobile menu icon */
+.navbar.navbar-transparent .menu-toggle {
+  color: #fffaf0;
+}
+
+/* Mobile dropdown */
+@media (max-width: 700px) {
+  .navbar.navbar-transparent .nav-links {
+    background: rgba(15, 20, 18, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+

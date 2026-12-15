@@ -1,0 +1,129 @@
+
+.event-enquiry {
+  padding: 110px 24px;
+  background: #f7f5ef;
+}
+
+.event-enquiry-content {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.event-enquiry-eyebrow {
+  display: block;
+  text-align: center;
+  color: #a58b62;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.event-enquiry-content h2 {
+  text-align: center;
+  color: #292c26;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+
+.event-enquiry-content > p {
+  max-width: 550px;
+  margin: 0 auto 55px;
+  text-align: center;
+  color: #77776e;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.event-enquiry-form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px 24px;
+}
+
+.event-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-form-group:last-of-type {
+  grid-column: 1 / -1;
+}
+
+.event-form-group label {
+  color: #34372f;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.event-form-group input,
+.event-form-group select,
+.event-form-group textarea {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #dedbd2;
+  border-radius: 2px;
+  background: #fffefa;
+  color: #33362f;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.event-form-group input:focus,
+.event-form-group select:focus,
+.event-form-group textarea:focus {
+  border-color: #a58b62;
+}
+
+.event-form-group input::placeholder,
+.event-form-group textarea::placeholder {
+  color: #aaa99f;
+}
+
+.event-form-group textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.event-enquiry-form button {
+  grid-column: 1 / -1;
+  justify-self: center;
+  min-width: 220px;
+  padding: 16px 30px;
+  border: none;
+  background: #292c26;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.event-enquiry-form button:hover {
+  background: #a58b62;
+}
+
+@media (max-width: 600px) {
+  .event-enquiry {
+    padding: 75px 20px;
+  }
+
+  .event-enquiry-form {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .event-form-group:last-of-type,
+  .event-enquiry-form button {
+    grid-column: auto;
+  }
+
+  .event-enquiry-content > p {
+    margin-bottom: 38px;
+    font-size: 14px;
+  }
+}

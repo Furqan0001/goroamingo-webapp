@@ -507,6 +507,18 @@
       "verify_jwt": false,
       "import_map": "./functions/submit-trip-enquiry/deno.json",
       "entrypoint": "./functions/submit-trip-enquiry/index.ts"
+    },
+    "submit-event-enquiry": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/submit-event-enquiry/deno.json",
+      "entrypoint": "./functions/submit-event-enquiry/index.ts"
+    },
+    "send-event-enquiry-notification": {
+      "enabled": true,
+      "verify_jwt": false,
+      "import_map": "./functions/send-event-enquiry-notification/deno.json",
+      "entrypoint": "./functions/send-event-enquiry-notification/index.ts"
     }
   }
 }

@@ -18,6 +18,8 @@ import Footer from "./components/Footer";
 import ExploreKashmir from "./pages/ExploreKashmir";
 import ExperienceDetail from "./pages/ExperienceDetail";
 import PlaceDetail from "./pages/PlaceDetail";
+import Events from "./pages/Events";
+
 import TermsAndConditions from "./pages/Legal/TermsAndConditions";
 import PrivacyPolicy from "./pages/Legal/PrivacyPolicy";
 
@@ -72,17 +74,25 @@ function AppContent() {
           element={<PlaceDetail />}
         />
 
-        <Route path="*" element={<Home />} />
+        {/* Events */}
         <Route
-  path="/privacy-policy"
-  element={<PrivacyPolicy />}
-/>
+          path="/events"
+          element={<Events />}
+        />
+
+        {/* Legal Pages */}
+        <Route
+          path="/privacy-policy"
+          element={<PrivacyPolicy />}
+        />
 
         <Route
-  path="/terms-and-conditions"
-  element={<TermsAndConditions />}
-  
-/>
+          path="/terms-and-conditions"
+          element={<TermsAndConditions />}
+        />
+
+        {/* Fallback */}
+        <Route path="*" element={<Home />} />
       </Routes>
 
       <Footer />

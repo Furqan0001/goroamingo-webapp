@@ -1,0 +1,149 @@
+
+.event-process {
+  padding: 110px 8%;
+  background: #f8f6f1;
+  overflow: hidden;
+}
+
+.event-process-heading {
+  max-width: 650px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.event-process-heading span {
+  color: #b08d57;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.event-process-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  color: #252820;
+  line-height: 1.2;
+  margin: 18px 0;
+}
+
+.event-process-heading p {
+  color: #77766f;
+  font-size: 14px;
+}
+
+.event-process-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+}
+
+.event-process-grid::before {
+  content: "";
+  position: absolute;
+  top: 29px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: #d8cbb7;
+}
+
+.event-process-step {
+  position: relative;
+  padding: 0 25px;
+  text-align: center;
+}
+
+.event-process-number {
+  width: 58px;
+  height: 58px;
+  border: 1px solid #c5a675;
+  border-radius: 50%;
+  background: #f8f6f1;
+  color: #a17c48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  margin: 0 auto 30px;
+  position: relative;
+  z-index: 1;
+  transition: all 0.35s ease;
+}
+
+.event-process-step:hover .event-process-number {
+  background: #a17c48;
+  color: white;
+  transform: translateY(-5px);
+}
+
+.event-process-step h3 {
+  color: #292b27;
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.event-process-step p {
+  color: #77766f;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 230px;
+  margin: auto;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .event-process {
+    padding: 85px 5%;
+  }
+
+  .event-process-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 55px;
+  }
+
+  .event-process-grid::before {
+    display: none;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .event-process {
+    padding: 70px 22px;
+  }
+
+  .event-process-heading {
+    margin-bottom: 50px;
+  }
+
+  .event-process-grid {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .event-process-step {
+    padding: 0 10px;
+  }
+
+  .event-process-number {
+    margin-bottom: 18px;
+  }
+
+  .event-process-step h3 {
+    font-size: 19px;
+  }
+}
+.event-enquiry-form button:disabled {
+  opacity: 0.85;
+  cursor: not-allowed;
+}
+
+.event-enquiry-form button:disabled:hover {
+  background: #292c26;
+}

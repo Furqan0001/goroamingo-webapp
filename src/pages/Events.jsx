@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import "./Events.css";
 import SEO from "../components/SEO";
 import HowItWorks from "../components/events/HowItWorks";

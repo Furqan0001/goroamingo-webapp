@@ -1,0 +1,15 @@
+import {
+  type RouteConfig,
+  index,
+  route,
+} from "@react-router/dev/routes";
+
+export default [
+  index("routes/home.tsx"),
+  route("explore-kashmir", "routes/explore-kashmir.tsx"),
+  route("experiences/:id", "routes/experience-detail.tsx"),
+  route("places/:slug", "routes/place-detail.tsx"),
+  route("events", "routes/events.tsx"),
+  route("privacy-policy", "routes/privacy-policy.tsx"),
+  route("terms-and-conditions", "routes/terms-and-conditions.tsx"),
+] satisfies RouteConfig;

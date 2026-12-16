@@ -1,5 +1,4 @@
 
-import React from "react";
 import { Link, useParams } from "react-router-dom";
 import SEO from "../components/SEO";
 import {
@@ -7,7 +6,6 @@ import {
   ArrowUpRight,
   CheckCircle2,
   CalendarDays,
-  MapPin,
   Lightbulb,
 } from "lucide-react";
 

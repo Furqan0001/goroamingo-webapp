@@ -1,14 +1,10 @@
 
-import React from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
   FileText,
   ShieldCheck,
   CalendarDays,
-  CreditCard,
-  MapPin,
-  AlertTriangle,
   Scale,
 } from "lucide-react";
 

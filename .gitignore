@@ -25,8 +25,15 @@ dist-ssr
 *:Zone.Identifier
 # Environment variables and secrets
 .env
-.env.*
+.env*
 !.env.example
 
+
 # Windows downloaded-file metadata
-*:Zone.Identifier
+.vercel
+
+
+
+# Build and framework-generated files
+build
+.react-router

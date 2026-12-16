@@ -1,19 +1,10 @@
 
-import React from "react";
 import {
   Compass,
   CalendarDays,
-  Users,
-  Wallet,
   Send,
   Map,
-  CheckCircle2,
   ArrowRight,
-  Mountain,
-  BedDouble,
-  Utensils,
-  CarFront,
-  Palette,
 } from "lucide-react";
 import "./BuildYourTrip.css";
 

@@ -221,7 +221,8 @@
 .contact-field-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 17px;
+  column-gap: 24px;
+  row-gap: 20px;
 }
 
 .contact-field {
@@ -258,7 +259,8 @@
 
 .contact-field input,
 .contact-field select {
-  min-height: 46px;
+  height: 48px;
+  min-height: 48px;
 }
 
 .contact-field input:focus,

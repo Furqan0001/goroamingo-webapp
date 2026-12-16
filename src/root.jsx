@@ -1,4 +1,8 @@
 
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import "./App.css";
+
 import {
   Links,
   Meta,
@@ -48,5 +52,11 @@ export function Layout({ children }) {
 }
 
 export default function Root() {
-  return <Outlet />;
+  return (
+    <>
+      <Navbar />
+      <Outlet />
+      <Footer />
+    </>
+  );
 }

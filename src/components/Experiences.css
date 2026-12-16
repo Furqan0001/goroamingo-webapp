@@ -69,6 +69,8 @@
   background-position: center;
   isolation: isolate;
   transition: transform 0.35s ease;
+  text-decoration: none;
+  color: inherit;
 }
 
 .experience-card:nth-child(4) {

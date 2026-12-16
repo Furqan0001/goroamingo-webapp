@@ -165,7 +165,7 @@ function Contact() {
 
                 <div>
                   <span>Email us</span>
-                  <p>your-email@example.com</p>
+                  <p>furqanfayaz6383@gmail.com</p>
                 </div>
               </div>
 

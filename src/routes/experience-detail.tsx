@@ -23,6 +23,11 @@ export function meta({ params }: { params: { id?: string } }) {
         ? `Discover ${name.toLowerCase()} experiences in Kashmir with GoRoamingo.`
         : "Explore unique travel experiences across Kashmir with GoRoamingo.",
     },
+    {
+      tagName: "link",
+      rel: "canonical",
+      href: `https://goroamingo.com/experiences/${params.id ?? ""}`,
+    },
   ];
 }
 

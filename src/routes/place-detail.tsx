@@ -22,6 +22,11 @@ export function meta({ params }: { params: { slug?: string } }) {
         ? `Discover ${place}, Kashmir. Explore attractions, experiences and travel inspiration with GoRoamingo.`
         : "Discover beautiful places and travel experiences across Kashmir with GoRoamingo.",
     },
+    {
+      tagName: "link",
+      rel: "canonical",
+      href: `https://goroamingo.com/places/${params.slug ?? ""}`,
+    },
   ];
 }
 

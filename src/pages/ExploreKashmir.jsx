@@ -10,7 +10,7 @@ import {
 
 import "./ExploreKashmir.css";
 import SEO from "../components/SEO";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 
 function ExploreKashmir() {
   return (

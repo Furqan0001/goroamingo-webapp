@@ -1,5 +1,5 @@
 
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router";
 import SEO from "../components/SEO";
 import {
   ArrowLeft,

@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link, useParams } from "react-router-dom";
+import SEO from "../components/SEO";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -28,8 +29,14 @@ function PlaceDetail() {
     );
   }
 
-  return (
+return (
     <main className="place-detail">
+      <SEO
+        title={`Explore ${place.name} – Things to Do, Travel Guide`}
+        description={place.description}
+        path={`/places/${slug}`}
+        image={place.heroImage}
+      />
 
       {/* HERO */}
       <section className="place-hero">

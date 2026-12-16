@@ -24,10 +24,18 @@ import TermsAndConditions from "./pages/Legal/TermsAndConditions";
 import PrivacyPolicy from "./pages/Legal/PrivacyPolicy";
 
 import "./App.css";
+import SEO from "./components/SEO";
 
 function Home() {
   return (
     <>
+      <SEO
+        title="Discover Kashmir, Experience It Differently"
+        description="Discover Kashmir with GoRoamingo. Explore beautiful destinations, unique stays, mountain adventures, local food and culture. Plan a customised Kashmir trip with us."
+        path="/"
+        image="/logo.webp"
+      />
+
       <Hero />
       <Experiences />
       <BuildYourTrip />
@@ -36,6 +44,15 @@ function Home() {
     </>
   );
 }
+    <>
+      <Hero />
+      <Experiences />
+      <BuildYourTrip />
+      <About />
+      <Contact />
+    </>
+  
+
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();

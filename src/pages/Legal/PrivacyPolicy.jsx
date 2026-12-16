@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import "./TermsAndConditions.css";
+import SEO from "../../components/SEO";
 
 const sections = [
   {
@@ -198,6 +199,11 @@ const sections = [
 function PrivacyPolicy() {
   return (
     <main className="legal-page">
+  <SEO
+    title="Privacy Policy"
+    description="Read GoRoamingo's Privacy Policy to understand how we collect, use, store and protect information submitted through our Kashmir travel website and enquiry forms."
+    path="/privacy-policy"
+  />
       <section className="legal-hero">
         <div className="legal-container">
           <Link to="/" className="legal-back-link">

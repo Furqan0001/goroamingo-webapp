@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import "./Events.css";
+import SEO from "../components/SEO";
 import HowItWorks from "../components/events/HowItWorks";
 import EventEnquiry from "../components/events/EventEnquiry";
 
@@ -100,6 +101,12 @@ function Events() {
 
   return (
     <main className="events-page">
+  <SEO
+    title="Events & Celebrations in Kashmir"
+    description="Plan destination weddings, romantic celebrations, birthdays and private events in Kashmir with GoRoamingo. Create memorable occasions with thoughtful planning."
+    path="/events"
+    image="/images/events/hero-wedding.webp"
+  />
 
       {/* HERO SLIDESHOW */}
       <section className="events-hero">

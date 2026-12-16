@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import "./TermsAndConditions.css";
+import SEO from "../../components/SEO";
 
 const sections = [
   {
@@ -231,6 +232,11 @@ const sections = [
 function TermsAndConditions() {
   return (
     <main className="legal-page">
+  <SEO
+    title="Terms & Conditions"
+    description="Read GoRoamingo's Terms & Conditions covering website use, travel enquiries, customised itineraries, quotations and the services offered through our Kashmir travel platform."
+    path="/terms-and-conditions"
+  />
       <section className="legal-hero">
         <div className="legal-container">
           <Link to="/" className="legal-back-link">

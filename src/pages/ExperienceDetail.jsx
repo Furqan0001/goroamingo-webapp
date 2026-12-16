@@ -1,6 +1,7 @@
 
 import React from "react";
 import { Link, useParams } from "react-router-dom";
+import SEO from "../components/SEO";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -28,7 +29,13 @@ function ExperienceDetail() {
   }
 
   return (
-    <main className="experience-detail">
+  <main className="experience-detail">
+    <SEO
+      title={`${experience.title} in Kashmir`}
+      description={experience.description}
+      path={`/experiences/${id}`}
+      image={experience.heroImage.src}
+    />
 
       {/* Hero */}
       

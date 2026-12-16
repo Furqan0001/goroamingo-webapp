@@ -10,11 +10,18 @@ import {
 } from "lucide-react";
 
 import "./ExploreKashmir.css";
+import SEO from "../components/SEO";
 import { Link } from "react-router-dom";
 
 function ExploreKashmir() {
   return (
     <main className="explore-kashmir">
+  <SEO
+    title="Explore Kashmir – Destinations, Seasons & Travel Guide"
+    description="Explore Kashmir with GoRoamingo. Discover Srinagar, Gulmarg, Pahalgam, Sonamarg, hidden valleys, seasonal travel guides and local culture."
+    path="/explore-kashmir"
+    image="/images/seasons/spring.jpeg"
+  />
 
       {/* Hero */}
       <section className="explore-hero">

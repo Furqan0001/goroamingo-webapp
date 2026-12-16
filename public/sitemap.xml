@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://goroamingo.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://goroamingo.com/explore-kashmir</loc><priority>0.9</priority></url>
+  <url><loc>https://goroamingo.com/events</loc><priority>0.8</priority></url>
+
+  <url><loc>https://goroamingo.com/experiences/travel</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/experiences/stays</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/experiences/adventure</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/experiences/food</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/experiences/culture</loc><priority>0.8</priority></url>
+
+  <url><loc>https://goroamingo.com/places/srinagar</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/places/gulmarg</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/places/pahalgam</loc><priority>0.8</priority></url>
+  <url><loc>https://goroamingo.com/places/sonamarg</loc><priority>0.8</priority></url>
+
+  <url><loc>https://goroamingo.com/privacy-policy</loc><priority>0.3</priority></url>
+  <url><loc>https://goroamingo.com/terms-and-conditions</loc><priority>0.3</priority></url>
+</urlset>

@@ -1,7 +1,10 @@
 
 const placeData = {
   srinagar: {
-    name: "Srinagar",
+  name: "Srinagar",
+
+  metaDescription:
+    "Discover Srinagar, Kashmir's summer capital. Explore Dal Lake, Mughal Gardens, traditional houseboats and the city's rich heritage with GoRoamingo.",
 
     tagline: "Where timeless beauty meets the soul of Kashmir.",
 
@@ -113,6 +116,7 @@ const placeData = {
 
   gulmarg: {
     name: "Gulmarg",
+    metaDescription: "Explore Gulmarg, Kashmir's mountain paradise. Discover alpine meadows, the famous Gondola, skiing and breathtaking Himalayan scenery with GoRoamingo.",
     tagline: "Where snow-capped peaks meet endless alpine meadows.",
     location: "Baramulla District, Jammu and Kashmir, India",
 
@@ -198,6 +202,7 @@ const placeData = {
   
   pahalgam: {
     name: "Pahalgam",
+    metaDescription: "Discover Pahalgam, Kashmir's scenic valley. Explore the Lidder River, lush meadows, mountain landscapes and peaceful nature escapes with GoRoamingo.",
     tagline: "Where rivers flow through forests and valleys.",
     location: "Anantnag District, Jammu and Kashmir, India",
 
@@ -283,6 +288,7 @@ const placeData = {
 
 sonamarg: {
   name: "Sonamarg",
+  metaDescription: "Explore Sonamarg, Kashmir's Meadow of Gold. Discover alpine landscapes, glacier views, mountain adventures and spectacular Himalayan scenery with GoRoamingo.",
   tagline: "Where the mountains meet the endless sky.",
   location: "Ganderbal District, Jammu and Kashmir, India",
 

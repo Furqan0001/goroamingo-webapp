@@ -32,7 +32,7 @@ return (
     <main className="place-detail">
       <SEO
         title={`Explore ${place.name} – Things to Do, Travel Guide`}
-        description={place.description}
+        description={place.metaDescription || place.description}
         path={`/places/${slug}`}
         image={place.heroImage}
       />

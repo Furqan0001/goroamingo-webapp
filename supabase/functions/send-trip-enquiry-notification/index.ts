@@ -293,7 +293,7 @@ Kashmir, Jammu & Kashmir, India
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: "GoRoamingo <onboarding@resend.dev>",
+          from: "GoRoamingo <info@goroamingo.com>",
           to: [NOTIFICATION_EMAIL],
           subject: `New Trip Enquiry — ${enquiry.name}`,
           html,

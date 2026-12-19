@@ -33,7 +33,7 @@ const isEventsPage = location.pathname === "/events";
 
         {/* Logo */}
         <Link to="/" className="nav-logo" onClick={closeMenu}>
-          <img src="/logo.webp" alt="GoRoamingo" />
+          <img src="/logo.png" alt="GoRoamingo" />
         </Link>
 
         {/* Navigation Links */}

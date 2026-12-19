@@ -165,7 +165,7 @@ function Contact() {
 
                 <div>
                   <span>Email us</span>
-                  <p>furqanfayaz6383@gmail.com</p>
+                  <p>info@goroamingo.com</p>
                 </div>
               </div>
 

@@ -23,7 +23,8 @@ export function Layout({ children }) {
 
         <meta name="robots" content="index, follow" />
 
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+       <link rel="icon" type="image/png" sizes="512x512" href="/favicon.png" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="GoRoamingo" />

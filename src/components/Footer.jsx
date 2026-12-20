@@ -96,7 +96,7 @@ function Footer() {
               <li><Link to="/">Home</Link></li>
               <li><Link to="/#experiences">Experiences</Link></li>
               <li><Link to="/#build-your-trip">Build Your Trip</Link></li>
-              <li><Link to="/#about">About Us</Link></li>
+              <li><Link to="/about-us">About Us</Link></li>
               <li><Link to="/#contact">Contact Us</Link></li>
             </ul>
           </div>

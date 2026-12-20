@@ -1,7 +1,6 @@
 import Hero from "../components/Hero";
 import Experiences from "../components/Experiences";
 import BuildYourTrip from "../components/BuildYourTrip";
-import About from "../components/About";
 import Contact from "../components/Contact";
 
 export function meta() {
@@ -22,7 +21,6 @@ export default function Home() {
       <Hero />
       <Experiences />
       <BuildYourTrip />
-      <About />
       <Contact />
     </>
   );

@@ -61,7 +61,7 @@ const isEventsPage = location.pathname === "/events";
           </li>
 
           <li>
-            <Link to="/#about" onClick={closeMenu}>
+            <Link to="/about-us" onClick={closeMenu}>
               About Us
             </Link>
           </li>

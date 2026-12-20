@@ -10,6 +10,7 @@ export default [
   route("experiences/:id", "routes/experience-detail.tsx"),
   route("places/:slug", "routes/place-detail.tsx"),
   route("events", "routes/events.tsx"),
+  route("about-us", "routes/about-us.tsx"),
   route("privacy-policy", "routes/privacy-policy.tsx"),
   route("terms-and-conditions", "routes/terms-and-conditions.tsx"),
 ] satisfies RouteConfig;

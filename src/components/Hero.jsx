@@ -46,7 +46,7 @@ const slides = [
     description: "Experience the charm of traditional Kashmiri houseboats."
   },
   {
-    image: "/images/hero/desktop /sonamarg.webp",
+    image: "/images/hero/desktop/sonamarg.webp",
     mobileImage: "/images/hero/mobile/hero-home-6-mobile.webp",
     location: "NISHAT, SRINAGAR",
     title: "A season of colour",

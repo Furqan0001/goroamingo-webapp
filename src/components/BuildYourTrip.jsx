@@ -83,11 +83,9 @@ function BuildYourTrip() {
   <div className="build-trip-image">
     <img src={step.image} alt={step.imageAlt} loading="lazy" />
 
-    <span className="build-trip-number">{step.number}</span>
+    
 
-    <span className="build-trip-image-icon">
-      <Icon size={21} />
-    </span>
+   
   </div>
 
   <div className="build-trip-card-content">

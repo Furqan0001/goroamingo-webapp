@@ -93,13 +93,7 @@ function Experiences() {
                 <div className="experience-overlay"></div>
 
                 <div className="experience-top">
-                  <span className="experience-number">
-                    {experience.number}
-                  </span>
-
-                  <span className="experience-icon">
-                    <Icon size={20} strokeWidth={1.7} />
-                  </span>
+                  
                 </div>
 
                 <div className="experience-content">

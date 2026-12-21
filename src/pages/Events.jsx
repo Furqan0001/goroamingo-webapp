@@ -269,7 +269,7 @@ function Events() {
               <div className="events-category-overlay" />
 
               <div className="events-category-content">
-                <span>{occasion.number}</span>
+                
 
                 <div>
                   <h3>{occasion.title}</h3>

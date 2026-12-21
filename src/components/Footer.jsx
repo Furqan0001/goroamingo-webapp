@@ -130,44 +130,32 @@ function Footer() {
               </a>
             )}
 
-            {contactDetails.phone && (
-              <a
-                href={`tel:${contactDetails.phone}`}
-                className="footer-contact-item"
-              >
-                <Phone size={17} />
-                <span>{contactDetails.phone}</span>
-              </a>
-            )}
-
-            {contactDetails.whatsapp && (
-              <a
-                href={`https://wa.me/${contactDetails.whatsapp}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-contact-item"
-              >
-                <MessageCircle size={17} />
-                <span>Chat on WhatsApp</span>
-              </a>
-            )}
-
-            <div className="footer-contact-item">
-              <MapPin size={17} />
-              <span>{contactDetails.location}</span>
-            </div>
-
-          {contactDetails.whatsapp && (
+            
+{contactDetails.phone && (
   <a
-    href={`https://wa.me/${contactDetails.whatsapp}`}
-    target="_blank"
-    rel="noopener noreferrer"
+    href={`tel:${contactDetails.phone}`}
     className="footer-contact-item"
   >
-    <MessageCircle size={17} />
-    <span>Chat on WhatsApp</span>
+    <Phone size={17} />
+    <span>{contactDetails.phone}</span>
   </a>
 )}
+
+<a
+  href="https://wa.me/919541648458"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="footer-contact-item"
+>
+  <FaWhatsapp size={19} />
+  <span>+91 95416 48458</span>
+</a>
+
+<div className="footer-contact-item">
+  <MapPin size={17} />
+  <span>{contactDetails.location}</span>
+</div>
+
 
             <Link to="/#contact" className="footer-contact-cta">
               Plan your experience

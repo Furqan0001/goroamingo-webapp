@@ -15,12 +15,10 @@ import "./AboutUs.css";
 const founders = [
   {
     name: "Furqan Fayaz",
-    role: "Founder & CEO",
+    role: "Co-founder & CEO",
     expertise: "Software Engineer · Tech Entrepreneur",
     image: "/images/team/furqan-fayaz.webp",
     initial: "FF",
-    description:
-      "Furqan leads the vision behind GoRoamingo, bringing together technology, product thinking and entrepreneurship to create a more personal way to discover Kashmir.",
   },
   {
     name: "Mohammad Faizan ",
@@ -28,8 +26,6 @@ const founders = [
     expertise: "Tech Sales · Sales & Marketing",
     image: "/images/team/faizan.webp",
     initial: "FS",
-    description:
-      "Faizan focuses on sales, marketing and building customer relationships, helping travellers discover experiences that match what they are looking for.",
   },
   {
     name: "Shakir Dar",
@@ -37,8 +33,6 @@ const founders = [
     expertise: "Human Resource · Tour Services Expert",
     image: "/images/team/shakir.webp",
     initial: "SD",
-    description:
-      "Shakir brings tourism and tour guide services expertise to the team, contributing a practical understanding of Kashmir's destinations and travel experiences.",
   },
 ];
 

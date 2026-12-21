@@ -1,37 +1,60 @@
+
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./Hero.css";
 
+
 const slides = [
   {
-    image: "/images/hero/dal-lake.webp",
+    image: "/images/hero/desktop/dal-lake.webp",
+    mobileImage: "/images/hero/mobile/hero-home-1-mobile.webp",
     location: "SRINAGAR, KASHMIR",
     title: "Where every journey",
     highlight: "feels magical.",
     description: "Discover the timeless beauty of Kashmir."
   },
   {
-    image: "/images/hero/gulmarg.webp",
+    image: "/images/hero/desktop/gulmarg.webp",
+    mobileImage: "/images/hero/mobile/hero-home-2-mobile.webp",
     location: "GULMARG, KASHMIR",
     title: "Find your escape",
     highlight: "in the mountains.",
     description: "Experience breathtaking landscapes and mountain adventures."
   },
   {
-    image: "/images/hero/pahalgam.webp",
+    image: "/images/hero/desktop/gulmarg.webp",
+    mobileImage: "/images/hero/mobile/hero-home-3-mobile.webp",
+    location: "GULMARG, KASHMIR",
+    title: "Adventure awaits",
+    highlight: "above the clouds.",
+    description: "Discover unforgettable mountain adventures."
+  },
+  {
+    image: "/images/hero/desktop/pahalgam.webp",
+    mobileImage: "/images/hero/mobile/hero-home-4-mobile.webp",
     location: "PAHALGAM, KASHMIR",
     title: "A little closer",
     highlight: "to nature.",
     description: "Explore peaceful valleys, rivers and unforgettable views."
   },
   {
-    image: "/images/hero/sonamarg.webp",
+    image: "/images/hero/desktop/dal-lake.webp",
+    mobileImage: "/images/hero/mobile/hero-home-5-mobile.webp",
+    location: "DAL LAKE, SRINAGAR",
+    title: "Stay somewhere",
+    highlight: "truly special.",
+    description: "Experience the charm of traditional Kashmiri houseboats."
+  },
+  {
+    image: "/images/hero/desktop /sonamarg.webp",
+    mobileImage: "/images/hero/mobile/hero-home-6-mobile.webp",
     location: "NISHAT, SRINAGAR",
-    title: "Let the mountains",
-    highlight: "take you away.",
-    description: "Your next unforgettable Kashmir experience starts here."
+    title: "A season of colour",
+    highlight: "a world of beauty.",
+    description: "Discover Kashmir's breathtaking gardens and spring landscapes."
   }
 ];
+
 
 function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -61,7 +84,10 @@ function Hero() {
             className={`hero-slide ${
               activeSlide === index ? "active" : ""
             }`}
-            style={{ backgroundImage: `url(${slide.image})` }}
+            style={{
+              "--desktop-image": `url("${slide.image}")`,
+              "--mobile-image": `url("${slide.mobileImage}")`
+            }}
           />
         ))}
       </div>
@@ -89,8 +115,6 @@ function Hero() {
             Explore Kashmir
             <ChevronRight size={18} />
           </a>
-
-
         </div>
       </div>
 

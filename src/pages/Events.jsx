@@ -1,30 +1,42 @@
 
 import { useEffect, useState } from "react";
 import "./Events.css";
+import { Link } from "react-router";
+import { ArrowUpRight } from "lucide-react";
 import SEO from "../components/SEO";
 import HowItWorks from "../components/events/HowItWorks";
 import EventEnquiry from "../components/events/EventEnquiry";
 
 const heroSlides = [
   {
-    image: "/images/events/hero-wedding.webp",
-    alt: "Destination wedding in Kashmir",
+    image: "/images/events/desktop/hero-wedding.webp",
+    mobileImage: "/images/events/mobile/hero-events-1-mobile.webp",
+    alt: "Forest destination wedding in Kashmir",
   },
   {
-    image: "/images/events/hero-romantic.webp",
+    image: "/images/events/desktop/hero-romantic.webp",
+    mobileImage: "/images/events/mobile/hero-events-2-mobile.webp",
     alt: "Romantic celebration in Kashmir",
   },
   {
-    image: "/images/events/hero-engagement.webp",
-    alt: "Engagement celebration",
+    image: "/images/events/desktop/hero-engagement.webp",
+    mobileImage: "/images/events/mobile/hero-events-3-mobile.webp",
+    alt: "Engagement celebration in Kashmir",
   },
   {
-    image: "/images/events/hero-birthday.webp",
-    alt: "Luxury birthday celebration",
+    image: "/images/events/desktop/hero-birthday.webp",
+    mobileImage: "/images/events/mobile/hero-events-4-mobile.webp",
+    alt: "Luxury birthday celebration in Kashmir",
   },
   {
-    image: "/images/events/hero-gathering.webp",
+    image: "/images/events/desktop/hero-gathering.webp",
+    mobileImage: "/images/events/mobile/hero-events-5-mobile.webp",
     alt: "Private celebration in Kashmir",
+  },
+  {
+    image: "/images/events/desktop/hero-wedding.webp",
+    mobileImage: "/images/events/mobile/hero-events-6-mobile.webp",
+    alt: "Luxury lakeside celebration in Kashmir",
   },
 ];
 
@@ -113,52 +125,52 @@ function Events() {
 
         <div className="events-slideshow">
           {heroSlides.map((slide, index) => (
-            <div
-              key={slide.image}
-              className={`events-slide ${
-                activeSlide === index ? "active" : ""
-              }`}
-            >
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                fetchPriority={index === 0 ? "high" : "auto"}
-              />
-            </div>
+           <div
+  key={slide.mobileImage}
+  className={`events-slide ${
+    activeSlide === index ? "active" : ""
+  }`}
+>
+  <picture>
+    <source
+      media="(max-width: 768px)"
+      srcSet={slide.mobileImage}
+    />
+
+    <img
+      src={slide.image}
+      alt={slide.alt}
+      fetchPriority={index === 0 ? "high" : "auto"}
+    />
+  </picture>
+</div>
           ))}
         </div>
 
         <div className="events-hero-overlay" />
 
         <div className="events-hero-content">
-          <span className="events-eyebrow">
-            GO ROAMINGO PRESENTS · EVENTS & CELEBRATIONS
-          </span>
+  <span className="events-eyebrow">
+    GO ROAMINGO · KASHMIR
+  </span>
 
-          <h1>
-            Celebrate life's
-            <br />
-            beautiful moments
-            <br />
-            <span>in Kashmir.</span>
-          </h1>
+  <h1>
+    Celebrate life's
+    <br />
+    <span>special moments.</span>
+  </h1>
 
-          <p>
-            From intimate romantic surprises to extraordinary
-            destination weddings, we bring your vision to life
-            with thoughtful planning and beautiful details.
-          </p>
+  <p>
+    Weddings, engagements & private celebrations in Kashmir.
+  </p>
 
-          <div className="events-hero-actions">
-            <a href="#event-occasions" className="events-primary-btn">
-              Plan Your Event <span>↗</span>
-            </a>
-
-            <a href="#event-occasions" className="events-secondary-btn">
-              Explore Occasions
-            </a>
-          </div>
-        </div>
+  <div className="events-hero-actions">
+    <Link to="/events#event-enquiry" className="events-primary-btn">
+      Plan your celebration
+      <ArrowUpRight size={16} />
+    </Link>
+  </div>
+</div>
 
         {/* SLIDESHOW CONTROLS */}
         <div className="events-slider-controls">

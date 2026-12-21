@@ -18,15 +18,16 @@
 }
 
 .hero-slide {
+  background-image: var(--desktop-image);
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   opacity: 0;
   transform: scale(1.08);
   transition:
     opacity 1.4s ease-in-out,
     transform 6s ease-out;
 }
-
 .hero-slide.active {
   opacity: 1;
   transform: scale(1);
@@ -420,5 +421,15 @@
     min-height: 46px;
     padding: 0 14px;
     font-size: 11px;
+  }
+}
+/* Dedicated mobile hero images */
+
+@media (max-width: 768px) {
+  .hero-slide {
+    background-image: var(--mobile-image);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
   }
 }

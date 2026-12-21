@@ -45,31 +45,31 @@ const occasions = [
     number: "01",
     title: "Romantic Celebrations",
     description: "Anniversaries, proposals and unforgettable surprises.",
-    image: "/images/events/romantic.webp",
+    image: "/images/events/desktop/romantic.webp",
   },
   {
     number: "02",
     title: "Weddings & Engagements",
     description: "Beautifully planned destination weddings and ceremonies.",
-    image: "/images/events/weddings.webp",
+    image: "/images/events/desktop/weddings.webp",
   },
   {
     number: "03",
     title: "Birthdays & Parties",
     description: "Personalized celebrations made memorable.",
-    image: "/images/events/birthdays.webp",
+    image: "/images/events/desktop/hero-birthday.webp",
   },
   {
     number: "04",
     title: "Ceremonies & Gatherings",
     description: "Meaningful family and cultural occasions.",
-    image: "/images/events/ceremonies.webp",
+    image: "/images/events/desktop/ceremonies.webp",
   },
   {
     number: "05",
     title: "Custom Events",
     description: "Unique events created around your vision.",
-    image: "/images/events/custom-events.webp",
+    image: "/images/events/desktop/custom-events.webp",
   },
 ];
 

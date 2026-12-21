@@ -157,14 +157,17 @@ function Footer() {
               <span>{contactDetails.location}</span>
             </div>
 
-            <a href="https://wa.me/91YOURNUMBER"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-contact-item"
-            >
-              <FaWhatsapp size={19} />
-              <span>Chat with us on WhatsApp</span>
-            </a>
+          {contactDetails.whatsapp && (
+  <a
+    href={`https://wa.me/${contactDetails.whatsapp}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="footer-contact-item"
+  >
+    <MessageCircle size={17} />
+    <span>Chat on WhatsApp</span>
+  </a>
+)}
 
             <Link to="/#contact" className="footer-contact-cta">
               Plan your experience

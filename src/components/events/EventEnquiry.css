@@ -1,7 +1,8 @@
 
 .event-enquiry {
-  padding: 110px 24px;
-  background: #f7f5ef;
+  padding: 105px 32px;
+  background: #f3f7f6;
+  scroll-margin-top: 82px;
 }
 
 .event-enquiry-content {
@@ -9,169 +10,283 @@
   margin: 0 auto;
 }
 
+/* Heading */
+
 .event-enquiry-eyebrow {
   display: block;
+  margin-bottom: 17px;
+  color: #006b70;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-align: center;
-  color: #a58b62;
-  font-size: 11px;
-  letter-spacing: 3px;
-  margin-bottom: 18px;
 }
 
 .event-enquiry-content h2 {
-  text-align: center;
-  color: #292c26;
-  font-family: Georgia, serif;
-  font-size: clamp(30px, 4vw, 46px);
+  margin: 0 0 18px;
+  color: #102a36;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4vw, 48px);
   font-weight: 400;
-  margin-bottom: 16px;
+  line-height: 1.2;
+  text-align: center;
 }
 
 .event-enquiry-content > p {
-  max-width: 550px;
-  margin: 0 auto 55px;
-  text-align: center;
-  color: #77776e;
+  max-width: 590px;
+  margin: 0 auto 48px;
+  color: #526675;
   font-size: 15px;
   line-height: 1.8;
+  text-align: center;
 }
+
+/* Form layout */
 
 .event-enquiry-form {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 20px;
+  width: 100%;
 }
+
+/* Field groups */
 
 .event-form-group {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
+  min-width: 0;
 }
+
+/* Full-width message field */
 
 .event-form-group:last-of-type {
   grid-column: 1 / -1;
 }
 
+/* Labels */
+
 .event-form-group label {
-  color: #34372f;
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  color: #29414d;
   font-size: 12px;
-  letter-spacing: 0.5px;
+  font-weight: 700;
+  line-height: 1.5;
 }
+
+/* Inputs */
 
 .event-form-group input,
 .event-form-group select,
 .event-form-group textarea {
+  box-sizing: border-box;
   width: 100%;
-  padding: 15px 16px;
-  border: 1px solid #dedbd2;
-  border-radius: 2px;
-  background: #fffefa;
-  color: #33362f;
-  font-family: inherit;
-  font-size: 14px;
+  min-width: 0;
+  padding: 13px 14px;
+  color: #102a36;
+  background: #f8fafb;
+  border: 1px solid #dce5e8;
+  border-radius: 7px;
   outline: none;
-  transition: border-color 0.3s ease;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
+
+/* Consistent input heights */
+
+.event-form-group input,
+.event-form-group select {
+  height: 48px;
+  min-height: 48px;
+}
+
+/* Focus */
 
 .event-form-group input:focus,
 .event-form-group select:focus,
 .event-form-group textarea:focus {
-  border-color: #a58b62;
+  border-color: #006b70;
+  box-shadow: 0 0 0 3px rgba(0, 107, 112, 0.1);
 }
+
+/* Placeholder */
 
 .event-form-group input::placeholder,
 .event-form-group textarea::placeholder {
-  color: #aaa99f;
+  color: #94a3b8;
 }
 
+/* Textarea */
+
 .event-form-group textarea {
+  min-height: 115px;
   resize: vertical;
-  min-height: 120px;
+  line-height: 1.7;
 }
+
+/* Date and number inputs */
+
+.event-form-group input[type="date"],
+.event-form-group input[type="number"] {
+  appearance: auto;
+}
+
+/* Turnstile */
+
+.event-turnstile {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Error message */
+
+.event-submit-error {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 12px 15px;
+  color: #b42318;
+  background: #fef3f2;
+  border: 1px solid #fecdca;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Submit button */
 
 .event-enquiry-form button {
   grid-column: 1 / -1;
-  justify-self: center;
-  min-width: 220px;
-  padding: 16px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 51px;
+  padding: 14px 24px;
+  margin-top: 4px;
+  color: #ffffff;
+  background: #006b70;
   border: none;
-  background: #292c26;
-  color: #fff;
-  font-size: 12px;
-  letter-spacing: 1.5px;
+  border-radius: 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.event-enquiry-form button:hover {
-  background: #a58b62;
+.event-enquiry-form button:hover:not(:disabled) {
+  background: #073b3a;
+  transform: translateY(-2px);
 }
 
+.event-enquiry-form button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.event-enquiry-form button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Tablet */
+
+@media (max-width: 950px) {
+  .event-enquiry-content {
+    max-width: 750px;
+  }
+}
+
+/* Mobile */
 
 @media (max-width: 600px) {
   .event-enquiry {
-    padding: 48px 18px 55px;
+    padding: 70px 18px;
+    scroll-margin-top: 72px;
   }
 
   .event-enquiry-content {
+    width: 100%;
     max-width: 100%;
   }
 
   .event-enquiry-eyebrow {
-    font-size: 9px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    margin-bottom: 14px;
   }
 
   .event-enquiry-content h2 {
-    font-size: 27px;
+    font-size: 32px;
     line-height: 1.2;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
 
   .event-enquiry-content > p {
-    font-size: 12px;
-    line-height: 1.65;
-    margin-bottom: 28px;
-    max-width: 340px;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 32px;
   }
 
   .event-enquiry-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 12px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
   }
 
   .event-form-group {
-    gap: 7px;
+    width: 100%;
     min-width: 0;
+    gap: 9px;
   }
 
   .event-form-group:last-of-type {
-    grid-column: 1 / -1;
+    grid-column: auto;
   }
 
   .event-form-group label {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .event-form-group input,
   .event-form-group select,
   .event-form-group textarea {
-    padding: 12px 10px;
-    font-size: 12px;
+    width: 100%;
     min-width: 0;
+    font-size: 13px;
+  }
+
+  .event-form-group input,
+  .event-form-group select {
+    height: 48px;
   }
 
   .event-form-group textarea {
-    min-height: 90px;
+    min-height: 110px;
+  }
+
+  .event-turnstile {
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  .event-submit-error {
+    grid-column: auto;
   }
 
   .event-enquiry-form button {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-    min-width: 0;
-    padding: 14px 18px;
-    font-size: 10px;
+    grid-column: auto;
+    width: 100%;
+    min-height: 51px;
+    margin-top: 0;
   }
 }
-

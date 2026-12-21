@@ -23,10 +23,10 @@ const founders = [
       "Furqan leads the vision behind GoRoamingo, bringing together technology, product thinking and entrepreneurship to create a more personal way to discover Kashmir.",
   },
   {
-    name: "Faizan Shareefa",
+    name: "Mohammad Faizan ",
     role: "Co-founder & CMO",
     expertise: "Tech Sales · Sales & Marketing",
-    image: "/images/team/faizan-shareefa.webp",
+    image: "/images/team/faizan.webp",
     initial: "FS",
     description:
       "Faizan focuses on sales, marketing and building customer relationships, helping travellers discover experiences that match what they are looking for.",
@@ -35,7 +35,7 @@ const founders = [
     name: "Shakir Dar",
     role: "Co-founder & CTO",
     expertise: "Human Resource · Tour Services Expert",
-    image: "/images/team/shakir-dar.webp",
+    image: "/images/team/shakir.webp",
     initial: "SD",
     description:
       "Shakir brings tourism and tour guide services expertise to the team, contributing a practical understanding of Kashmir's destinations and travel experiences.",
@@ -69,7 +69,7 @@ export default function AboutUs() {
       <section className="about-hero">
         <img
           className="about-hero-image"
-          src="/images/hero/dal-lake.webp"
+          src="/images/hero/desktop/dal-lake.webp"
           alt="Dal Lake in Kashmir"
         />
         <div className="about-hero-overlay" />
@@ -103,7 +103,7 @@ export default function AboutUs() {
       <section className="about-story" id="our-story">
         <div className="about-story-image">
           <img
-            src="/images/hero/pahalgam.webp"
+            src="/images/hero/desktop/pahalgam.webp"
             alt="Mountain scenery in Pahalgam"
             loading="lazy"
           />

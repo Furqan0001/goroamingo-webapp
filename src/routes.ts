@@ -7,6 +7,8 @@ import {
 export default [
   index("routes/home.tsx"),
   route("explore-kashmir", "routes/explore-kashmir.tsx"),
+  route("stays", "routes/stays.tsx"),
+  route("stays/:slug", "routes/stay-detail.tsx"),
   route("experiences/:id", "routes/experience-detail.tsx"),
   route("places/:slug", "routes/place-detail.tsx"),
   route("events", "routes/events.tsx"),

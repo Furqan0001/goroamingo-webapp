@@ -1275,3 +1275,224 @@
   font-weight: 600;
   letter-spacing: 0;
 }
+/* =========================================
+   EVENTS HERO — HOMEPAGE STYLE
+========================================= */
+
+.events-page .events-hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100svh;
+  min-height: 650px;
+  max-height: none;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #111;
+  color: #fff;
+}
+
+/* Static hero image */
+
+.events-page .events-hero-picture {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.events-page .events-hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Dark overlay */
+
+.events-page .events-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.26) 45%,
+    rgba(0, 0, 0, 0.03) 100%
+  );
+}
+
+/* Hero content */
+
+.events-page .events-hero-content {
+  position: relative;
+  z-index: 2;
+  width: min(620px, 45%);
+  max-width: 620px;
+  margin: 0 0 0 max(7%, calc((100% - 1320px) / 2));
+  padding: 0;
+  color: #fff;
+}
+
+.events-page .events-hero-content .events-eyebrow {
+  display: block;
+  margin-bottom: 25px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+}
+
+.events-page .events-hero-content h1,
+.events-page .events-hero-content h1 span {
+  margin: 0;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(48px, 5.4vw, 78px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.events-page .events-hero-content h1 span {
+  font-weight: 400;
+}
+
+.events-page .events-hero-content > p {
+  max-width: 420px;
+  margin: 15px 0 20px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Transparent CTA */
+
+.events-page .events-hero-actions {
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.events-page .events-hero-actions .events-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.events-page .events-hero-actions .events-primary-btn:hover {
+  background: #fff;
+  border-color: #fff;
+  color: #fff;
+  transform: none;
+}
+
+/* Bottom information */
+
+.events-page .events-hero-bottom {
+  position: absolute;
+  z-index: 3;
+  right: 7%;
+  bottom: 32px;
+  left: 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+/* Mobile — match homepage */
+
+@media (max-width: 768px) {
+  .events-page .events-hero {
+    height: 90svh;
+    min-height: 620px;
+    max-height: 850px;
+    align-items: flex-end;
+  }
+
+  .events-page .events-hero-image {
+    object-position: center;
+  }
+
+  .events-page .events-hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.12) 0%,
+      rgba(0, 0, 0, 0.2) 35%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+  }
+
+  .events-page .events-hero-content {
+    position: absolute;
+    right: 6%;
+    bottom: 65px;
+    left: 6%;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .events-page .events-hero-content .events-eyebrow {
+    margin-bottom: 16px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .events-page .events-hero-content h1,
+  .events-page .events-hero-content h1 span {
+    font-size: clamp(40px, 10vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+  }
+
+  .events-page .events-hero-content > p {
+    max-width: 350px;
+    margin: 12px 0 22px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .events-page .events-hero-actions {
+    margin-top: 0;
+  }
+
+  .events-page .events-hero-actions .events-primary-btn {
+    min-height: 48px;
+    padding: 0 22px;
+    font-size: 12px;
+  }
+
+  .events-page .events-hero-bottom {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .events-page .events-hero-content h1,
+  .events-page .events-hero-content h1 span {
+    font-size: 39px;
+  }
+}

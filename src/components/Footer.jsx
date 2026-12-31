@@ -57,9 +57,13 @@ function Footer() {
 
           {/* Brand */}
           <div className="footer-brand">
-            <Link to="/" className="footer-logo">
-              GoRoamingo<span>.</span>
-            </Link>
+  <Link to="/" className="footer-logo">
+    <img
+      src="/logo.png"
+      alt="GoRoamingo"
+      className="footer-logo-image"
+    />
+  </Link>
 
             <p className="footer-description">
               Kashmir, the way you want to experience it.
@@ -142,13 +146,13 @@ function Footer() {
 )}
 
 <a
-  href="https://wa.me/919541648458"
+  href="https://wa.me/919797168636"
   target="_blank"
   rel="noopener noreferrer"
   className="footer-contact-item"
 >
   <FaWhatsapp size={19} />
-  <span>+91 95416 48458</span>
+  <span>+91 97971 68636</span>
 </a>
 
 <div className="footer-contact-item">

@@ -4,7 +4,10 @@ import placeData from "../data/placeData";
 
 export function meta({ params }: { params: { slug?: string } }) {
   const slug = params.slug ?? "";
-  const place = placeData[slug];
+  const place =
+  slug in placeData
+    ? placeData[slug as keyof typeof placeData]
+    : undefined;
 
   return [
     {

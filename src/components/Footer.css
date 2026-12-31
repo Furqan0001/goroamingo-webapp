@@ -1,10 +1,9 @@
-
 /* ==============================
    FOOTER
 ================================ */
 
 .footer {
-  background: #073b3a;
+  background: #111111;
   color: #ffffff;
   padding: 75px 6% 25px;
 }
@@ -28,22 +27,26 @@
 ================================ */
 
 .footer-logo {
-  display: inline-block;
-  color: #ffffff;
-  font-family: "Playfair Display", serif;
-  font-size: 30px;
-  font-weight: 700;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
   margin-bottom: 20px;
+  text-decoration: none;
+}
+
+.footer-logo-image {
+  display: block;
+  width: 190px;
+  height: auto;
+  object-fit: contain;
 }
 
 .footer-logo span {
-  color: #f59e0b;
+  color: #bdbdbd;
 }
 
 .footer-description {
   max-width: 330px;
-  color: #c5d8d5;
+  color: #bdbdbd;
   font-size: 14px;
   line-height: 1.9;
   margin-bottom: 25px;
@@ -74,9 +77,9 @@
 }
 
 .footer-socials a:hover {
-  background: #f59e0b;
-  color: #073b3a;
-  border-color: #f59e0b;
+  background: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
   transform: translateY(-4px);
 }
 
@@ -113,7 +116,7 @@
 .footer-column li a,
 .footer-legal-links a,
 .footer-back-top {
-  color: #c5d8d5;
+  color: #bdbdbd;
   text-decoration: none;
   font-size: 14px;
   transition: color 0.25s ease;
@@ -122,7 +125,7 @@
 .footer-column li a:hover,
 .footer-legal-links a:hover,
 .footer-back-top:hover {
-  color: #f59e0b;
+  color: #ffffff;
 }
 
 /* ==============================
@@ -143,7 +146,7 @@
   gap: 12px;
   width: 100%;
   min-width: 0;
-  color: #c5d8d5;
+  color: #bdbdbd;
   font-size: 14px;
   line-height: 1.6;
   text-decoration: none;
@@ -153,7 +156,7 @@
 
 .footer-contact-item svg {
   flex-shrink: 0;
-  color: #f59e0b;
+  color: #ffffff;
   margin-top: 2px;
 }
 
@@ -165,7 +168,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  color: #f59e0b;
+  color: #ffffff;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
@@ -201,7 +204,7 @@
 }
 
 .footer-cta p {
-  color: #c5d8d5;
+  color: #bdbdbd;
   font-size: 14px;
   margin: 0;
 }
@@ -212,8 +215,8 @@
   justify-content: center;
   gap: 10px;
   flex-shrink: 0;
-  background: #f59e0b;
-  color: #073b3a;
+  background: #ffffff;
+  color: #111111;
   padding: 13px 20px;
   border-radius: 7px;
   text-decoration: none;
@@ -223,7 +226,7 @@
 }
 
 .footer-cta-button:hover {
-  background: #ffffff;
+  background: #dddddd;
   transform: translateY(-2px);
 }
 
@@ -242,7 +245,7 @@
 }
 
 .footer-bottom p {
-  color: #c5d8d5;
+  color: #bdbdbd;
   font-size: 13px;
   margin: 0;
 }

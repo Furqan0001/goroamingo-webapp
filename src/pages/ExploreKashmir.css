@@ -13,9 +13,8 @@
 /* HERO */
 
 .explore-hero {
-  min-height: 680px;
-  height: 82vh;
-  max-height: 850px;
+  min-height: 650px;
+  height: 100svh;
   position: relative;
   display: flex;
   align-items: center;
@@ -26,7 +25,7 @@
       rgba(15, 30, 23, 0.48) 50%,
       rgba(15, 30, 23, 0.12) 100%
     ),
-    url("/images/explore-kashmir-hero.jpg")
+    url("/images/hero/desktop/gulmarg.webp")
     center 48% / cover no-repeat;
   color: #fff;
 }
@@ -102,20 +101,24 @@
 .explore-hero-button {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px 24px;
-  background: #e4d5a8;
-  color: #26362c;
-  text-decoration: none;
-  border-radius: 4px;
+  justify-content: center;
+  min-height: px;
+  min-width: 160px;
+  padding: 20px;
+  border: 1px solid #fff;
+  border-radius: 50px;
+  background: transparent;
+  color: #fff;
   font-size: 14px;
-  font-weight: 700;
-  transition: 0.3s ease;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
 .explore-hero-button:hover {
   background: #fff;
-  transform: translateY(-3px);
+  color: #111;
 }
 
 .explore-hero-bottom {
@@ -287,15 +290,15 @@
 }
 
 .destination-srinagar .destination-image {
-  background-image: url("/images/places/srinagar.jpeg");
+  background-image: url("/images/hero/desktop/dal-lake.webp");
 }
 
 .destination-gulmarg .destination-image {
-  background-image: url("/images/places/gulmarg.jpeg");
+  background-image: url("/images/hero/desktop/gulmarg.webp");
 }
 
 .destination-pahalgam .destination-image {
-  background-image: url("/images/places/pahalgam.jpeg");
+  background-image: url("/images/hero/desktop/pahalgam.webp");
 }
 
 .destination-sonamarg .destination-image {
@@ -875,11 +878,12 @@
     width: 88%;
   }
 
-  .explore-hero {
-    min-height: 620px;
-    height: 78vh;
-    background-position: 58% center;
-  }
+ .explore-hero {
+  min-height: 620px;
+  height: 90svh;
+  max-height: 850px;
+  background-position: 58% center;
+}
 
   .explore-hero h1 {
     font-size: 48px;
@@ -1050,4 +1054,111 @@
   letter-spacing: -1px;
 }
 
+}
+
+
+/* =================================
+   EXPLORE KASHMIR — BRAND ALIGNMENT
+================================= */
+
+.explore-kashmir {
+  color: #111111;
+}
+
+/* Hero typography */
+
+.explore-hero h1 {
+  font-weight: 600;
+  letter-spacing: -2.8px;
+  text-shadow: none;
+}
+
+.explore-hero-content > p {
+  color: rgba(255, 255, 255, 0.88);
+  text-shadow: none;
+}
+
+.explore-eyebrow {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Hero button */
+
+
+
+
+
+/* Section labels */
+
+.explore-section-label {
+  color: #555555;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Main headings */
+
+.explore-intro h2,
+.explore-section-heading h2,
+.explore-placeholder h2,
+.offbeat-heading h2,
+.hospitality-heading h2 {
+  color: #111111;
+  font-weight: 600;
+}
+
+/* Body text */
+
+.explore-intro-grid > p,
+.explore-section-heading > p,
+.offbeat-heading > p,
+.explore-placeholder p,
+.hospitality-heading > p {
+  color: #666666;
+}
+
+/* Category cards */
+
+.explore-category-card > svg,
+.explore-category-card span {
+  color: #111111;
+}
+
+/* Offbeat cards */
+
+.offbeat-info > span {
+  color: #555555;
+}
+
+/* Seasons */
+
+.season-content > span,
+.season-tagline {
+  color: #555555;
+}
+
+/* Hospitality */
+
+.hospitality-number {
+  color: #555555;
+}
+
+.hospitality-photo-caption span {
+  color: #ffffff;
+}
+
+/* Final CTA */
+
+.explore-journey-content > span {
+  color: #ffffff;
+}
+
+/* Mobile typography */
+
+@media (max-width: 600px) {
+  .explore-hero h1 {
+    letter-spacing: -2px;
+  }
 }

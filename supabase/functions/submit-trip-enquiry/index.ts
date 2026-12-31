@@ -55,6 +55,9 @@ Deno.serve(async (req) => {
       travellers,
       budget,
       message,
+      stay_id,
+      stay_name,
+      stay_slug,
       turnstileToken,
     } = body;
 
@@ -76,49 +79,97 @@ Deno.serve(async (req) => {
       );
     }
 
+    // Validate selected accommodation
+    const hasStay = Boolean(stay_id || stay_name || stay_slug);
 
-const datePattern = /^\d{4}-\d{2}-\d{2}$/;
+    if (hasStay) {
+      if (
+        typeof stay_id !== "string" ||
+        typeof stay_name !== "string" ||
+        !stay_name.trim() ||
+        typeof stay_slug !== "string" ||
+        !stay_slug.trim()
+      ) {
+        return jsonResponse(
+          { error: "Invalid accommodation details." },
+          400
+        );
+      }
 
-function isValidDate(value: string): boolean {
-  if (!datePattern.test(value)) return false;
+      const stayResponse = await fetch(
+        `${SUPABASE_URL}/rest/v1/stays?id=eq.${encodeURIComponent(stay_id)}&slug=eq.${encodeURIComponent(stay_slug)}&published=eq.true&select=id,name,slug`,
+        {
+          headers: {
+            apikey: SUPABASE_SERVICE_ROLE_KEY,
+            Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+          },
+        }
+      );
 
-  const date = new Date(`${value}T00:00:00.000Z`);
+      if (!stayResponse.ok) {
+        const errorDetails = await stayResponse.text();
+        console.error("Stay verification failed:", errorDetails);
 
-  return !Number.isNaN(date.getTime()) &&
-    date.toISOString().slice(0, 10) === value;
-}
+        return jsonResponse(
+          { error: "Unable to verify the selected accommodation." },
+          500
+        );
+      }
 
-// Get today's date in Kashmir/India time
-const dateParts = new Intl.DateTimeFormat("en-CA", {
-  timeZone: "Asia/Kolkata",
-  year: "numeric",
-  month: "2-digit",
-  day: "2-digit",
-}).formatToParts(new Date());
+      const stays = await stayResponse.json();
 
-const today = `${dateParts.find(p => p.type === "year")?.value}-${dateParts.find(p => p.type === "month")?.value}-${dateParts.find(p => p.type === "day")?.value}`;
+      if (
+        !stays.length ||
+        stays[0].name !== stay_name.trim()
+      ) {
+        return jsonResponse(
+          { error: "This accommodation is no longer available." },
+          400
+        );
+      }
+    }
 
-if (!isValidDate(start_date) || !isValidDate(end_date)) {
-  return jsonResponse(
-    { error: "Please provide valid travel dates." },
-    400
-  );
-}
+    const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
-if (start_date <= today) {
-  return jsonResponse(
-    { error: "Travel start date must be tomorrow or later." },
-    400
-  );
-}
+    function isValidDate(value: string): boolean {
+      if (!datePattern.test(value)) return false;
 
-if (end_date <= start_date) {
-  return jsonResponse(
-    { error: "Travel end date must be at least one day after the start date." },
-    400
-  );
-}
+      const date = new Date(`${value}T00:00:00.000Z`);
 
+      return !Number.isNaN(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value;
+    }
+
+    // Get today's date in Kashmir/India time
+    const dateParts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+
+    const today = `${dateParts.find(p => p.type === "year")?.value}-${dateParts.find(p => p.type === "month")?.value}-${dateParts.find(p => p.type === "day")?.value}`;
+
+    if (!isValidDate(start_date) || !isValidDate(end_date)) {
+      return jsonResponse(
+        { error: "Please provide valid travel dates." },
+        400
+      );
+    }
+
+    if (start_date <= today) {
+      return jsonResponse(
+        { error: "Travel start date must be tomorrow or later." },
+        400
+      );
+    }
+
+    if (end_date <= start_date) {
+      return jsonResponse(
+        { error: "Travel end date must be at least one day after the start date." },
+        400
+      );
+    }
 
     if (
       name.length > 120 ||
@@ -171,6 +222,9 @@ if (end_date <= start_date) {
       travellers: travellers.trim(),
       budget: budget?.trim() || null,
       message: message?.trim() || null,
+      stay_id: hasStay ? stay_id : null,
+      stay_name: hasStay ? stay_name.trim() : null,
+      stay_slug: hasStay ? stay_slug.trim() : null,
     };
 
     // Insert using the server-side service role key

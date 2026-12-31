@@ -9,7 +9,6 @@ import {
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Experiences from "./components/Experiences";
 import BuildYourTrip from "./components/BuildYourTrip";
 import About from "./components/About";
 import Contact from "./components/Contact";
@@ -37,7 +36,6 @@ function Home() {
       />
 
       <Hero />
-      <Experiences />
       <BuildYourTrip />
       <About />
       <Contact />

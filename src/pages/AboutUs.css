@@ -3,8 +3,8 @@
 ========================================= */
 
 .about-page {
-  --about-teal: #006b70;
-  --about-dark: #073b3a;
+  --about-teal: #111111;
+  --about-dark: #111111;
   --about-ink: #102a36;
   --about-muted: #64748b;
   --about-light: #eaf4f2;
@@ -33,7 +33,7 @@
 .about-hero {
   position: relative;
   isolation: isolate;
-  min-height: 620px;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   padding: 100px max(7%, calc((100vw - 1200px) / 2));
@@ -81,7 +81,7 @@
 
 .about-eyebrow {
   margin-bottom: 23px;
-  color: #b8e3dc;
+  color: #d6d6d6;
 }
 
 .about-hero h1 {
@@ -95,7 +95,7 @@
 }
 
 .about-hero h1 span {
-  color: #b8e3dc;
+  color: #d6d6d6;
 }
 
 .about-hero-content > p {
@@ -240,7 +240,7 @@
   place-items: center;
   margin: 0 auto 23px;
   color: var(--about-teal);
-  background: rgba(0, 107, 112, .10);
+  background: rgba(0, 0, 0, .08);
   border-radius: 50%;
 }
 
@@ -334,8 +334,8 @@
   width: 100%;
   height: 100%;
   place-items: center;
-  color: #075653;
-  background: linear-gradient(145deg, #dcece7, #a9ccc3);
+  color: #111111;
+  background: linear-gradient(145deg, #dcece7, #d6d6d6);
   font-family: "Playfair Display", Georgia, serif;
   font-size: 70px;
 }
@@ -447,7 +447,7 @@
   place-items: center;
   margin: 0 0 27px;
   color: var(--about-teal);
-  background: rgba(0, 107, 112, .09);
+  background: rgba(0, 0, 0, .07);
   border-radius: 50%;
 }
 
@@ -490,7 +490,7 @@
       rgba(4, 43, 43, .84),
       rgba(4, 43, 43, .89)
     ),
-    url("/images/hero/gulmarg.webp") center 48% / cover no-repeat;
+    url("/images/hero/desktop/gulmarg.webp") center 48% / cover no-repeat;
   text-align: center;
 }
 
@@ -500,7 +500,7 @@
 }
 
 .about-closing .about-section-label {
-  color: #b8e3dc;
+  color: #d6d6d6;
 }
 
 .about-closing h2 {
@@ -573,16 +573,16 @@
 
 @media (max-width: 700px) {
   .about-hero {
-    min-height: 570px;
+    min-height: 100svh;
     padding: 85px 24px;
   }
 
   .about-hero-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(3, 30, 32, .88),
-      rgba(3, 30, 32, .55)
-    );
+   background: linear-gradient(
+  90deg,
+  rgba(0, 0, 0, 0.68),
+  rgba(0, 0, 0, 0.32)
+);
   }
 
   .about-hero h1 {

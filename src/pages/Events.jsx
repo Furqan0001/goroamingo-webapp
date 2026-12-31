@@ -117,99 +117,53 @@ function Events() {
     title="Events & Celebrations in Kashmir"
     description="Plan destination weddings, romantic celebrations, birthdays and private events in Kashmir with GoRoamingo. Create memorable occasions with thoughtful planning."
     path="/events"
-    image="/images/events/hero-wedding.webp"
+    image="/images/events/desktop/hero-wedding.webp"
   />
 
-      {/* HERO SLIDESHOW */}
+           {/* HERO */}
       <section className="events-hero">
-
-        <div className="events-slideshow">
-          {heroSlides.map((slide, index) => (
-           <div
-  key={slide.mobileImage}
-  className={`events-slide ${
-    activeSlide === index ? "active" : ""
-  }`}
->
-  <picture>
-    <source
-      media="(max-width: 768px)"
-      srcSet={slide.mobileImage}
-    />
-
-    <img
-      src={slide.image}
-      alt={slide.alt}
-      fetchPriority={index === 0 ? "high" : "auto"}
-    />
-  </picture>
-</div>
-          ))}
-        </div>
+        <picture className="events-hero-picture">
+          <source
+            media="(max-width: 768px)"
+            srcSet="/images/events/mobile/hero-events-1-mobile.webp"
+          />
+          <img
+            className="events-hero-image"
+            src="/images/events/desktop/romantic.webp"
+            alt="Forest destination wedding in Kashmir"
+            fetchPriority="high"
+          />
+        </picture>
 
         <div className="events-hero-overlay" />
 
         <div className="events-hero-content">
-  <span className="events-eyebrow">
-    GO ROAMINGO · KASHMIR
-  </span>
-
-  <h1>
-    Celebrate life's
-    <br />
-    <span>special moments.</span>
-  </h1>
-
-  <p>
-    Weddings, engagements & private celebrations in Kashmir.
-  </p>
-
-  <div className="events-hero-actions">
-    <Link to="/events#event-enquiry" className="events-primary-btn">
-      Plan your celebration
-      <ArrowUpRight size={16} />
-    </Link>
-  </div>
-</div>
-
-        {/* SLIDESHOW CONTROLS */}
-        <div className="events-slider-controls">
-          <button
-            onClick={() => changeSlide(-1)}
-            aria-label="Previous image"
-          >
-            ←
-          </button>
-
-          <div className="events-slider-dots">
-            {heroSlides.map((slide, index) => (
-              <button
-                key={slide.image}
-                className={activeSlide === index ? "active" : ""}
-                onClick={() => setActiveSlide(index)}
-                aria-label={`Show slide ${index + 1}`}
-                aria-current={activeSlide === index ? "true" : undefined}
-              />
-            ))}
-          </div>
-
-          <button
-            onClick={() => changeSlide(1)}
-            aria-label="Next image"
-          >
-            →
-          </button>
-
-          <span className="events-slide-count">
-            0{activeSlide + 1} / 0{heroSlides.length}
+          <span className="events-eyebrow">
+            GO ROAMINGO · KASHMIR
           </span>
+
+          <h1>
+            Celebrate life's
+            <br />
+            <span>special moments.</span>
+          </h1>
+
+          <p>
+            Weddings, engagements & private celebrations in Kashmir.
+          </p>
+
+          <div className="events-hero-actions">
+            <Link to="/events#event-enquiry" className="events-primary-btn">
+              Plan your celebration
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
         </div>
 
         <div className="events-hero-bottom">
           <span>THOUGHTFULLY PLANNED · BEAUTIFULLY CELEBRATED</span>
           <span>KASHMIR, INDIA</span>
         </div>
-
       </section>
 
       {/* INTRODUCTION */}

@@ -39,7 +39,51 @@ function Contact() {
   const [startDate, setStartDate] = React.useState("");
   const [turnstileToken, setTurnstileToken] = React.useState("");
 
+  const [stayContext, setStayContext] = React.useState(null);
+  const [stayContextLoading, setStayContextLoading] = React.useState(false);
+  const [stayContextError, setStayContextError] = React.useState(false);
+
   const turnstileRef = React.useRef(null);
+
+  // Read the selected stay from the URL and verify it against Supabase.
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const staySlug = params.get("stay");
+
+    if (!staySlug) return;
+
+    let cancelled = false;
+
+    const loadStay = async () => {
+      setStayContextLoading(true);
+
+      const { data, error } = await supabase
+        .from("stays")
+        .select("id, name, slug")
+        .eq("slug", staySlug)
+        .eq("published", true)
+        .maybeSingle();
+
+      if (cancelled) return;
+
+      if (error || !data) {
+        console.error("Unable to load selected stay:", error);
+        setStayContextError(true);
+        setStayContext(null);
+      } else {
+        setStayContext(data);
+        setStayContextError(false);
+      }
+
+      setStayContextLoading(false);
+    };
+
+    loadStay();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -54,6 +98,14 @@ function Contact() {
       setSubmitError(true);
       setSubmitMessage(
         "Your end date cannot be before your start date."
+      );
+      return;
+    }
+
+    if (stayContextLoading || stayContextError) {
+      setSubmitError(true);
+      setSubmitMessage(
+        "We couldn't verify the selected stay. Please reload the page and try again."
       );
       return;
     }
@@ -79,6 +131,12 @@ function Contact() {
       travellers: formData.get("travellers"),
       budget: formData.get("budget") || null,
       message: formData.get("message") || null,
+
+      // Selected accommodation details, if applicable.
+      stay_id: stayContext?.id || null,
+      stay_name: stayContext?.name || null,
+      stay_slug: stayContext?.slug || null,
+
       turnstileToken,
     };
 
@@ -205,6 +263,28 @@ function Contact() {
             </div>
 
             <form className="contact-form" onSubmit={handleSubmit}>
+
+              {stayContextLoading && (
+                <p role="status">
+                  Loading your selected accommodation...
+                </p>
+              )}
+
+              {stayContext && (
+                <div className="selected-stay-context">
+                  <span>ACCOMMODATION ENQUIRY</span>
+                  <strong>{stayContext.name}</strong>
+                  <p>Your enquiry will include this selected property.</p>
+                </div>
+              )}
+
+              {stayContextError && (
+                <p role="alert" style={{ color: "#DC2626" }}>
+                  We couldn't load the selected accommodation.
+                  Please return to the property page and try again.
+                </p>
+              )}
+
               {submitMessage && (
                 <p
                   role="status"
@@ -213,7 +293,7 @@ function Contact() {
                     marginBottom: "16px",
                   }}
                 >
-                  
+                  {submitMessage}
                 </p>
               )}
 
@@ -280,11 +360,11 @@ function Contact() {
                     id="contact-end-date"
                     name="endDate"
                     type="date"
-                   min={
-  startDate
-    ? getDayAfterDate(startDate)
-    : getTomorrowDate()
-}
+                    min={
+                      startDate
+                        ? getDayAfterDate(startDate)
+                        : getTomorrowDate()
+                    }
                     required
                   />
                 </div>
@@ -371,15 +451,18 @@ function Contact() {
 
               <button
                 type="submit"
-                disabled={isSubmitting || !turnstileToken}
+                disabled={
+                  isSubmitting ||
+                  !turnstileToken ||
+                  stayContextLoading ||
+                  stayContextError
+                }
                 className="submit-enquiry-btn"
               >
                 <span>
-                  {submitMessage
-  ? "Enquiry Sent ✓"
-  : isSubmitting
-    ? "Submitting..."
-    : "Send Enquiry"}
+                  {isSubmitting
+                    ? "Submitting..."
+                    : "Send Enquiry"}
                 </span>
                 {!isSubmitting && <ArrowUpRight size={20} />}
               </button>

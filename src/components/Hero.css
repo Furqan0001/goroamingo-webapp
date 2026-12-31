@@ -1,15 +1,19 @@
 
+/* =========================================
+   HERO SECTION
+========================================= */
+
 .hero {
   position: relative;
   width: 100%;
-  height: min(780px, calc(100svh - 82px));
-  min-height: 570px;
+  height: 100svh;
+  min-height: 650px;
   overflow: hidden;
-  background: #073b3a;
-  color: #ffffff;
+  background: #111;
+  color: #fff;
 }
 
-/* Background slides */
+/* Background slideshow */
 
 .hero-background,
 .hero-slide {
@@ -18,138 +22,279 @@
 }
 
 .hero-slide {
-  background-image: var(--desktop-image);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   opacity: 0;
-  transform: scale(1.08);
-  transition:
-    opacity 1.4s ease-in-out,
-    transform 6s ease-out;
-}
-.hero-slide.active {
-  opacity: 1;
-  transform: scale(1);
+  transition: opacity 1.5s ease-in-out;
 }
 
-/* Dark gradient overlay */
+.hero-slide.active {
+  opacity: 1;
+}
+
+/* Hero overlay */
 
 .hero-overlay {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     90deg,
-    rgba(5, 30, 29, 0.78) 0%,
-    rgba(5, 30, 29, 0.48) 45%,
-    rgba(5, 30, 29, 0.08) 100%
+    rgba(0, 0, 0, 0.58) 0%,
+    rgba(0, 0, 0, 0.26) 45%,
+    rgba(0, 0, 0, 0.03) 100%
   );
 }
 
-/* Hero content */
+/* =========================================
+   HERO TEXT CONTENT
+========================================= */
 
 .hero-content {
   position: absolute;
-  top: 50%;
-  left: max(7%, calc((100% - 1280px) / 2));
-  transform: translateY(-50%);
   z-index: 2;
-  max-width: 690px;
-  animation: heroContentIn 0.9s ease both;
+  top: 48%;
+  left: max(7%, calc((100% - 1320px) / 2));
+  transform: translateY(-50%);
+  width: min(540px, 45%);
 }
 
 .hero-location {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+  display: block;
   margin-bottom: 25px;
-  color: #f5bd68;
+  color: #fff;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 3px;
 }
 
-.location-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f5bd68;
-  box-shadow: 0 0 12px #f5bd68;
+.hero-location span {
+  padding: 0 5px;
 }
 
 .hero-content h1 {
   margin: 0;
-  color: #ffffff;
-  font-family: "Playfair Display", serif;
-  font-size: clamp(46px, 6.2vw, 82px);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -2px;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(48px, 5.4vw, 78px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
 }
 
-.hero-content h1 span {
-  color: #f5bd68;
+.hero-tagline {
+  margin: 15px 0 20px;
+  color: #fff;
+  font-size: clamp(23px, 2.3vw, 32px);
+  font-weight: 400;
+  letter-spacing: -0.8px;
 }
 
-.hero-content p {
-  max-width: 470px;
-  margin: 25px 0 32px;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 17px;
+.hero-description {
+  max-width: 420px;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 15px;
   line-height: 1.8;
 }
 
-/* Buttons */
+/* Main CTA */
 
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-}
+/* Main CTA - Transparent Circular Button */
 
-.hero-primary-btn,
-.hero-secondary-btn {
-  min-height: 52px;
-  padding: 0 24px;
+.hero-primary-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  border-radius: 6px;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   transition: all 0.3s ease;
 }
 
-.hero-primary-btn {
-  background: #006b70;
-  color: #ffffff;
-}
-
 .hero-primary-btn:hover {
-  background: #00858a;
-  transform: translateY(-3px);
+  background: #fff;
+  color: #111;
+  border-color: #fff;
 }
 
-.hero-secondary-btn {
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+.hero-primary-btn svg {
+  transition: transform 0.3s ease;
 }
 
-.hero-secondary-btn:hover {
-  background: #ffffff;
-  color: #073b3a;
+.hero-primary-btn:hover svg {
+  transform: translateX(4px);
 }
 
-/* Bottom controls */
+/* =========================================
+   DESKTOP EXPERIENCE CAROUSEL
+========================================= */
 
-.hero-controls {
+.hero-experiences {
   position: absolute;
   z-index: 3;
-  bottom: 42px;
+  right: 0;
+  top: calc(48% - 155px);
+  width: 398px;
+  overflow: visible;
+}
+
+/* Carousel heading */
+
+.hero-experiences-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+.hero-experiences-label {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* Carousel navigation arrows */
+
+.hero-experience-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-experience-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+.hero-experience-controls button:hover {
+  background: #fff;
+  color: #111;
+}
+
+/* Carousel viewport */
+
+.hero-experiences-viewport {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+
+.hero-experiences-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.hero-experiences-grid {
+  display: flex;
+  gap: 18px;
+  width: max-content;
+}
+
+/* Experience cards */
+
+.hero-experience-card {
+  position: relative;
+  display: flex;
+  flex: 0 0 210px;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 210px;
+  height: 290px;
+  padding: 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  text-decoration: none;
+  background: #222;
+  scroll-snap-align: start;
+}
+
+.hero-experience-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.hero-experience-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Card image gradient */
+
+.hero-experience-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.02) 30%,
+    rgba(0, 0, 0, 0.68) 100%
+  );
+}
+
+/* Card information */
+
+.hero-experience-info {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #fff;
+}
+
+.hero-experience-info span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.hero-experience-info svg {
+  flex-shrink: 0;
+}
+
+/* =========================================
+   BOTTOM SLIDER DETAILS
+========================================= */
+
+.hero-bottom {
+  position: absolute;
+  z-index: 3;
+  bottom: 32px;
   left: 7%;
   right: 7%;
   display: flex;
@@ -157,279 +302,287 @@
   justify-content: space-between;
 }
 
-.hero-counter {
+.hero-bottom > span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero-slider-controls {
   display: flex;
   align-items: center;
-  gap: 14px;
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 13px;
+  gap: 25px;
+  color: #fff;
+  font-size: 12px;
 }
 
-.hero-counter span:first-child {
-  color: #f5bd68;
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.counter-line {
-  width: 55px;
-  height: 1px;
-  background: rgba(255, 255, 255, 0.5);
+.hero-counter-divider {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .hero-dots {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .hero-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   padding: 0;
   border: 0;
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.55);
   cursor: pointer;
-  transition: all 0.4s ease;
+  transition: width 0.3s ease, background 0.3s ease;
 }
 
 .hero-dot.active {
-  width: 32px;
-  background: #f5bd68;
+  width: 25px;
+  background: #fff;
 }
 
-.hero-arrows {
-  display: flex;
-  gap: 10px;
+/* =========================================
+   MOBILE EXPERIENCES
+========================================= */
+
+.hero-mobile-experiences {
+  display: none;
 }
 
-.hero-arrows button {
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 50%;
-  background: transparent;
-  color: white;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
+/* =========================================
+   TABLET
+========================================= */
 
-.hero-arrows button:hover {
-  background: #ffffff;
-  color: #073b3a;
-}
-
-/* Scroll indicator */
-
-.hero-scroll {
-  position: absolute;
-  z-index: 2;
-  right: 4%;
-  top: 50%;
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  transform: rotate(90deg) translateX(50%);
-  transform-origin: right center;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 10px;
-  letter-spacing: 3px;
-}
-
-.hero-scroll div {
-  width: 45px;
-  height: 1px;
-  background: #f5bd68;
-}
-
-/* Content animation */
-
-@keyframes heroContentIn {
-  from {
-    opacity: 0;
-    transform: translateY(calc(-50% + 25px));
+@media (max-width: 1000px) {
+  .hero-experiences {
+    right: 3%;
+    width: 340px;
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(-50%);
-  }
-}
-
-/* Responsive */
-
-@media (max-width: 768px) {
-  .hero {
-    height: calc(85svh - 72px);
-    min-height: 560px;
-  }
-
-  .hero-overlay {
-    background: linear-gradient(
-      90deg,
-      rgba(5, 30, 29, 0.75),
-      rgba(5, 30, 29, 0.28)
-    );
+  .hero-experience-card {
+    flex-basis: 210px;
+    width: 210px;
+    height: 250px;
   }
 
   .hero-content {
     left: 6%;
-    right: 6%;
-    max-width: 100%;
+    width: 48%;
   }
 
   .hero-content h1 {
-    font-size: clamp(43px, 10vw, 64px);
-    letter-spacing: -1px;
-  }
-
-  .hero-content p {
-    font-size: 15px;
-  }
-
-  .hero-controls {
-    left: 6%;
-    right: 6%;
-    bottom: 25px;
-  }
-
-  .hero-scroll {
-    display: none;
-  }
-
-  .hero-primary-btn,
-  .hero-secondary-btn {
-    padding: 0 17px;
-    font-size: 12px;
+    font-size: clamp(42px, 6vw, 60px);
   }
 }
 
-@media (max-width: 420px) {
-  .hero-dots {
-    gap: 6px;
-  }
-
-  .hero-counter {
-    gap: 7px;
-  }
-
-  .counter-line {
-    width: 25px;
-  }
-
-  .hero-arrows button {
-    width: 38px;
-    height: 38px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-slide,
-  .hero-content,
-  .hero-primary-btn,
-  .hero-secondary-btn {
-    animation: none;
-    transition: none;
-  }
-}
-
-/* MOBILE HERO RESPONSIVENESS */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 768px) {
   .hero {
-    width: 100%;
-    height: calc(100svh - 72px);
-    min-height: 600px;
+    height: 90svh;
+    min-height: 620px;
     max-height: 850px;
   }
 
   .hero-slide {
-    background-size: cover;
-    background-position: center center;
+    background-position: center;
   }
 
   .hero-overlay {
     background: linear-gradient(
       180deg,
-      rgba(5, 30, 29, 0.12) 0%,
-      rgba(5, 30, 29, 0.35) 35%,
-      rgba(5, 30, 29, 0.82) 100%
+      rgba(0, 0, 0, 0.12) 0%,
+      rgba(0, 0, 0, 0.2) 35%,
+      rgba(0, 0, 0, 0.7) 100%
     );
   }
 
   .hero-content {
+    top: auto;
+    bottom: 65px;
     left: 6%;
     right: 6%;
-    top: auto;
-    bottom: 125px;
+    width: auto;
     transform: none;
-    max-width: 100%;
-  }
-
-  .hero-content h1 {
-    font-size: clamp(38px, 9vw, 58px);
-    line-height: 1.15;
-    letter-spacing: -1px;
-  }
-
-  .hero-content p {
-    font-size: 14px;
-    line-height: 1.7;
-    max-width: 340px;
-    margin: 18px 0 25px;
   }
 
   .hero-location {
+    margin-bottom: 16px;
     font-size: 10px;
     letter-spacing: 2px;
-    margin-bottom: 18px;
-  }
-
-  .hero-controls {
-    left: 6%;
-    right: 6%;
-    bottom: 25px;
-  }
-
-  .hero-scroll {
-    display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .hero {
-    min-height: 580px;
-  }
-
-  .hero-content {
-    bottom: 115px;
   }
 
   .hero-content h1 {
-    font-size: 40px;
+    font-size: clamp(40px, 10vw, 58px);
+    letter-spacing: -1.5px;
   }
 
-  .hero-actions {
-    gap: 10px;
+  .hero-tagline {
+    margin: 12px 0;
+    font-size: 24px;
   }
 
-  .hero-primary-btn,
-  .hero-secondary-btn {
-    min-height: 46px;
-    padding: 0 14px;
-    font-size: 11px;
+  .hero-description {
+    max-width: 350px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Hide desktop carousel */
+
+  .hero-experiences {
+    display: none;
+  }
+
+  .hero-bottom {
+    left: 6%;
+    right: 6%;
+    bottom: 20px;
+  }
+
+  .hero-bottom > span {
+    display: none;
+  }
+
+  /* Mobile experiences section */
+
+  .hero-mobile-experiences {
+    display: block;
+    padding: 55px 6% 65px;
+    background: #fff;
+    color: #111;
+  }
+
+  .mobile-experiences-heading {
+    margin-bottom: 25px;
+  }
+
+  .mobile-experiences-heading > span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #555;
+  }
+
+  .mobile-experiences-heading h2 {
+    margin: 12px 0 0;
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -1px;
+  }
+
+  .mobile-experiences-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+   .mobile-experience-card {
+    position: relative;
+    display: block;
+    height: 175px;
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+    border-radius: 16px;
+    isolation: isolate;
+    background: #244b4a;
+  }
+
+  .mobile-experience-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+ .mobile-experience-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(7, 35, 36, 0.02) 20%,
+      rgba(7, 35, 36, 0.12) 45%,
+      rgba(7, 35, 36, 0.8) 100%
+    );
+    z-index: 1;
+  }
+
+  .mobile-experience-card:active img {
+    transform: scale(1.04);
+  }
+
+  .mobile-experience-info {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 14px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .mobile-experience-info svg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px);
   }
 }
-/* Dedicated mobile hero images */
 
-@media (max-width: 768px) {
-  .hero-slide {
-    background-image: var(--mobile-image);
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 400px) {
+  .hero-content h1 {
+    font-size: 39px;
   }
+
+  .mobile-experience-card img {
+    height: 120px;
+  
+  }
+    .mobile-experience-card {
+    height: 155px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide,
+  .hero-dot,
+  .hero-experience-card,
+  .hero-primary-btn,
+  .hero-experiences-viewport {
+    scroll-behavior: auto;
+    transition: none;
+  }
+}
+@media (max-width: 1000px) {
+  .hero-experiences {
+    right: 0;
+    width: 358px;
+  }
+
+  /* Keep the rest of your existing tablet styles */
 }

@@ -84,6 +84,16 @@ Deno.serve(async (req) => {
 const staySlug = enquiry.stay_slug
   ? escapeHtml(enquiry.stay_slug)
   : null;
+  const stayDestination = enquiry.stay_destination
+  ? escapeHtml(enquiry.stay_destination)
+  : null;
+
+const stayLocation = enquiry.stay_location
+  ? escapeHtml(enquiry.stay_location)
+  : null;
+  const stayUrl = staySlug
+  ? `https://goroamingo.com/stays/${encodeURIComponent(String(enquiry.stay_slug))}`
+  : null;
 
     const html = `
 <!DOCTYPE html>
@@ -203,43 +213,63 @@ const staySlug = enquiry.stay_slug
               </table>
             </td>
           </tr>
-<!-- Selected Accommodation -->
-${stayName ? `
-<tr>
-  <td style="padding:28px 35px 8px;">
-    <p style="margin:0 0 15px; color:#a48754; font-size:10px; letter-spacing:2px; text-transform:uppercase;">
-      03 — Selected Accommodation
-    </p>
+          <!-- Selected Accommodation -->
+          ${stayName ? `
+          <tr>
+            <td style="padding:28px 35px 8px;">
+              <p style="margin:0 0 15px; color:#a48754; font-size:10px; letter-spacing:2px; text-transform:uppercase;">
+                03 — Stay Enquiry
+              </p>
 
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8f7f3;">
-      <tr>
-        <td style="padding:14px 16px; color:#888277; font-size:12px;">
-          Property
-        </td>
-        <td style="padding:14px 16px; color:#292720; font-size:13px; font-weight:bold;">
-          ${stayName}
-        </td>
-      </tr>
-      ${staySlug ? `
-      <tr>
-        <td style="padding:14px 16px; color:#888277; font-size:12px;">
-          Property Slug
-        </td>
-        <td style="padding:14px 16px; color:#292720; font-size:13px;">
-          ${staySlug}
-        </td>
-      </tr>
-      ` : ""}
-    </table>
-  </td>
-</tr>
-` : ""}
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8f7f3;">
+                <tr>
+                  <td style="padding:14px 16px; border-bottom:1px solid #eae7df; color:#888277; font-size:12px; width:35%;">
+                    Selected Property
+                  </td>
+                  <td style="padding:14px 16px; border-bottom:1px solid #eae7df; color:#292720; font-size:14px; font-weight:bold;">
+                    ${stayName}
+                  </td>
+                </tr>
+                ${stayDestination ? `
+                <tr>
+                  <td style="padding:14px 16px; border-bottom:1px solid #eae7df; color:#888277; font-size:12px;">
+                    Destination
+                  </td>
+                  <td style="padding:14px 16px; border-bottom:1px solid #eae7df; color:#292720; font-size:13px;">
+                    ${stayDestination}
+                  </td>
+                </tr>
+                ` : ""}
+                ${stayLocation ? `
+                <tr>
+                  <td style="padding:14px 16px; border-bottom:1px solid #eae7df; color:#888277; font-size:12px;">
+                    Area / Location
+                  </td>
+                  <td style="padding:14px 16px; border-bottom:1px solid #eae7df; color:#292720; font-size:13px;">
+                    ${stayLocation}
+                  </td>
+                </tr>
+                ` : ""}
+                <tr>
+                  <td style="padding:14px 16px; color:#888277; font-size:12px;">
+                    Property Page
+                  </td>
+                  <td style="padding:14px 16px; font-size:13px;">
+                    <a href="${stayUrl}" style="color:#292c26; font-weight:bold;">
+                      View Stay on GoRoamingo
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          ` : ""}
           <!-- Message -->
           <tr>
             <td style="padding:28px 35px 34px;">
 
               <p style="margin:0 0 15px; color:#a48754; font-size:10px; letter-spacing:2px; text-transform:uppercase;">
-                03 — Traveller's Message
+                ${stayName ? "04" : "03"} — Traveller's Message
               </p>
 
               <div style="background-color:#f8f7f3; border-left:3px solid #c9a96e; padding:18px 20px;">

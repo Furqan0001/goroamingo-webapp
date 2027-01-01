@@ -75,7 +75,7 @@ function About() {
               shape a personalised trip around your preferences.
             </p>
 
-            <a href="#contact" className="about-button">
+            <a href="#contact-form" className="about-button">
               Let's plan your journey
               <ArrowUpRight size={18} />
             </a>

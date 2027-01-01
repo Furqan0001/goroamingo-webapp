@@ -387,6 +387,11 @@
     gap: 20px;
   }
 }
+@media (max-width: 760px) {
+  #contact-form {
+    scroll-margin-top: 95px;
+  }
+}
 
 /* Enquiry button */
 

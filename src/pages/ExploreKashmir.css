@@ -1190,3 +1190,226 @@
     letter-spacing: -1.5px;
   }
 }
+/* =========================================
+   EXPLORE KASHMIR — CONSISTENT MOBILE CARDS
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Consistent section container */
+  .explore-container {
+    width: 90%;
+  }
+
+  /* Two-column card grids */
+  .explore-category-grid,
+  .explore-destination-grid,
+  .offbeat-grid,
+  .season-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  /* Category cards */
+  .explore-category-card {
+    min-width: 0;
+    min-height: 215px;
+    padding: 14px 12px;
+    border-radius: 8px;
+  }
+
+  .explore-category-card > svg {
+    width: 21px;
+    height: 21px;
+    margin-bottom: 18px;
+  }
+
+  .explore-category-card h3 {
+    font-size: 15px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+  }
+
+  .explore-category-card p {
+    font-size: 11px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .explore-category-card span {
+    font-size: 10px;
+    gap: 5px;
+  }
+
+  /* Popular destination cards */
+  .explore-destination-card {
+    min-width: 0;
+    min-height: 320px;
+    border-radius: 8px;
+  }
+
+  .destination-content {
+    left: 12px;
+    right: 12px;
+    bottom: 13px;
+  }
+
+  .destination-content > span {
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 7px;
+  }
+
+  .destination-content h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .destination-content p {
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .destination-meta {
+    padding-top: 9px;
+  }
+
+  .destination-meta span {
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Offbeat cards */
+  .offbeat-card {
+    min-width: 0;
+    border-radius: 8px;
+  }
+
+  .offbeat-image {
+    height: 145px;
+  }
+
+  .offbeat-info {
+    padding: 12px;
+  }
+
+  .offbeat-info > span {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .offbeat-info h3 {
+    font-size: 17px;
+    line-height: 1.3;
+    margin: 8px 0;
+  }
+
+  .offbeat-info p {
+    min-height: 0;
+    font-size: 10px;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+
+  .offbeat-info small {
+    padding-top: 9px;
+    font-size: 9px;
+  }
+
+  /* Seasonal cards */
+  .season-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .season-image {
+    width: 100%;
+    height: 155px;
+    min-height: 155px;
+    flex-shrink: 0;
+  }
+
+  .season-content {
+    min-height: 0;
+    flex: 1;
+    padding: 12px;
+  }
+
+  .season-content > span {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+  }
+
+  .season-content h3 {
+    font-size: 20px;
+    margin: 9px 0 5px;
+  }
+
+  .season-tagline {
+    font-size: 10px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .season-content > p:not(.season-tagline) {
+    font-size: 10px;
+    line-height: 1.55;
+    margin-bottom: 14px;
+  }
+
+  .season-details {
+    padding-top: 10px;
+  }
+
+  .season-details strong,
+  .season-details span {
+    font-size: 9px;
+  }
+
+}
+
+/* Smaller phones */
+@media (max-width: 390px) {
+
+  .explore-category-grid,
+  .explore-destination-grid,
+  .offbeat-grid,
+  .season-grid {
+    gap: 9px;
+  }
+
+  .explore-category-card {
+    padding: 11px 10px;
+  }
+
+  .explore-destination-card {
+    min-height: 290px;
+  }
+
+  .destination-content {
+    left: 10px;
+    right: 10px;
+  }
+
+  .destination-content h3 {
+    font-size: 19px;
+  }
+
+  .offbeat-image {
+    height: 125px;
+  }
+
+  .season-image {
+    height: 135px;
+    min-height: 135px;
+  }
+
+  .season-content {
+    padding: 10px;
+  }
+}

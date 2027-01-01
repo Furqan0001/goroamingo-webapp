@@ -101,7 +101,7 @@ function Footer() {
               <li><Link to="/#experiences">Experiences</Link></li>
               <li><Link to="/#build-your-trip">Build Your Trip</Link></li>
               <li><Link to="/about-us">About Us</Link></li>
-              <li><Link to="/#contact">Contact Us</Link></li>
+              <li><Link to="/#contact-form">Contact Us</Link></li>
             </ul>
           </div>
 
@@ -161,7 +161,7 @@ function Footer() {
 </div>
 
 
-            <Link to="/#contact" className="footer-contact-cta">
+            <Link to="/#contact-form" className="footer-contact-cta">
               Plan your experience
               <ArrowUpRight size={16} />
             </Link>
@@ -178,7 +178,7 @@ function Footer() {
             </p>
           </div>
 
-          <Link to="/#contact" className="footer-cta-button">
+          <Link to="/#contact-form" className="footer-cta-button">
             Start Planning
             <Send size={16} />
           </Link>

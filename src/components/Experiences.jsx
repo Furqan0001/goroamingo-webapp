@@ -117,7 +117,7 @@ function Experiences() {
           <p>
             Your interests. Your choices. Your Kashmir.
           </p>
-          <a href="#contact">
+          <a href="#contact-form">
             Build your own trip
             <ArrowUpRight size={18} />
           </a>

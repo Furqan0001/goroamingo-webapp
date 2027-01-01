@@ -109,6 +109,18 @@
   font-size: 26px;
   cursor: pointer;
 }
+/* Desktop drawer behaviour */
+.nav-drawer {
+  display: contents;
+}
+
+.mobile-drawer-header {
+  display: none;
+}
+
+.nav-overlay {
+  display: none;
+}
 
 /* ==============================
    RESPONSIVE TABLET
@@ -141,58 +153,168 @@
    MOBILE NAVIGATION
 ================================ */
 
+/* ==============================
+   MOBILE SIDEBAR NAVIGATION
+================================ */
+
 @media (max-width: 760px) {
   .navbar {
     height: 76px;
   }
 
   .nav-container {
+    position: relative;
     padding: 0 5%;
+    justify-content: center;
   }
 
- .nav-logo img {
-  height: 44px;
-  max-width: 165px;
+  /* Centre logo */
+ .nav-logo {
+  position: absolute;
+  left: 72px;
+  transform: none;
 }
 
+.nav-logo img {
+  height: 48px;
+  max-width: 130px;
+}
+
+
+
+  /* Menu button on left */
   .menu-toggle {
-    display: block;
-  }
-
-  .nav-button {
-    display: none;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 76px;
-    left: 0;
-    width: 100%;
-    padding: 28px 6%;
-    background: #000;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 24px;
-  }
-
-  .nav-links.active {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 8px;
+    font-size: 20px;
+    z-index: 1002;
   }
 
-  .nav-links li a {
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
+  /* CTA on right */
+  .nav-button {
+    display: inline-flex;
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  /* Sidebar drawer */
+  .nav-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(82%, 340px);
+    height: 100dvh;
+    padding: 28px 26px;
+    background: #080808;
+    z-index: 1003;
+    transform: translateX(-100%);
+    transition: transform 0.35s ease;
+    visibility: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-drawer.active {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .mobile-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.drawer-title {
+  color: #181818;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.drawer-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e5e5e5;
+  border-radius: 50%;
+  background: #fff;
+  color: #181818;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.nav-drawer .nav-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 12px 0;
+  margin: 0;
+  list-style: none;
+}
+
+.nav-drawer .nav-links li {
+  border-bottom: 1px solid #ededed;
+}
+
+.nav-drawer .nav-links li a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 4px;
+  color: #181818;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.2s ease, padding 0.2s ease;
+}
+
+.nav-drawer .nav-links li a svg {
+  flex-shrink: 0;
+  color: #555;
+}
+
+.nav-drawer .nav-links li a:hover {
+  background: #f7f7f7;
+  padding-left: 10px;
+}
+
+.nav-drawer .nav-links li a:hover svg {
+  color: #111;
+}
+
+
+  /* Dark overlay */
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 1001;
   }
 
   .navbar-menu-open {
-    background: #000;
-  }
-
-  .navbar-menu-open .nav-links {
     background: #000;
   }
 }
@@ -218,8 +340,92 @@
   .navbar.navbar-home {
     margin-bottom: -76px;
   }
+  .nav-drawer {
+  display: flex;
+  background: #ffffff;
+}
+
+.mobile-drawer-header {
+  display: flex;
+}
+
+.nav-overlay {
+  display: block;
+}
+.drawer-whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+  padding: 16px 14px;
+  background: #25D366;
+  color: #fff;
+  border-radius: 6px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.drawer-whatsapp:hover {
+  background: #1DA851;
+  color: #fff;
+}
+
+.drawer-whatsapp svg {
+  flex-shrink: 0;
+}
+/* Mobile sidebar icons */
+.nav-drawer .nav-links li a svg {
+  display: block;
+}
+
+/* WhatsApp button only in mobile sidebar */
+.nav-drawer .drawer-whatsapp {
+  display: flex;
+}
 }
 .navbar-home .nav-container {
   padding-left: 7%;
   padding-right: 7%;
+}
+
+/* Keep mobile drawer elements hidden on desktop */
+.nav-drawer .nav-links li a svg {
+  display: none;
+}
+
+.drawer-whatsapp {
+  display: none;
+}
+/* Floating WhatsApp button - mobile homepage */
+.floating-whatsapp {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .floating-whatsapp {
+    display: flex;
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    width: 56px;
+    height: 56px;
+    align-items: center;
+    justify-content: center;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    text-decoration: none;
+    z-index: 999;
+    transition: transform 0.2s ease;
+  }
+
+  .floating-whatsapp:active {
+    transform: scale(0.92);
+  }
 }

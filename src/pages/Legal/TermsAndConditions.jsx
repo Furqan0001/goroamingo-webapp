@@ -318,7 +318,7 @@ function TermsAndConditions() {
                   terms, contact our team before proceeding with your
                   arrangements.
                 </p>
-                <Link to="/#contact">Contact GoRoamingo</Link>
+                <Link to="/#contact-form">Contact GoRoamingo</Link>
               </div>
             </div>
           </article>

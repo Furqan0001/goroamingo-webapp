@@ -118,7 +118,7 @@ function BuildYourTrip() {
             </p>
           </div>
 
-          <a href="#contact" className="build-trip-button">
+          <a href="#contact-form" className="build-trip-button">
             Plan my trip
             <ArrowRight size={18} />
           </a>

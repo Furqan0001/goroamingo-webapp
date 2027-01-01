@@ -79,55 +79,62 @@ Deno.serve(async (req) => {
       );
     }
 
-    // Validate selected accommodation
-    const hasStay = Boolean(stay_id || stay_name || stay_slug);
+   // Validate selected accommodation
+const hasStay = Boolean(stay_id || stay_name || stay_slug);
 
-    if (hasStay) {
-      if (
-        typeof stay_id !== "string" ||
-        typeof stay_name !== "string" ||
-        !stay_name.trim() ||
-        typeof stay_slug !== "string" ||
-        !stay_slug.trim()
-      ) {
-        return jsonResponse(
-          { error: "Invalid accommodation details." },
-          400
-        );
-      }
+let verifiedStay: {
+  destination?: string | null;
+  location?: string | null;
+} | null = null;
 
-      const stayResponse = await fetch(
-        `${SUPABASE_URL}/rest/v1/stays?id=eq.${encodeURIComponent(stay_id)}&slug=eq.${encodeURIComponent(stay_slug)}&published=eq.true&select=id,name,slug`,
-        {
-          headers: {
-            apikey: SUPABASE_SERVICE_ROLE_KEY,
-            Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
-          },
-        }
-      );
+if (hasStay) {
+  if (
+    typeof stay_id !== "string" ||
+    typeof stay_name !== "string" ||
+    !stay_name.trim() ||
+    typeof stay_slug !== "string" ||
+    !stay_slug.trim()
+  ) {
+    return jsonResponse(
+      { error: "Invalid accommodation details." },
+      400
+    );
+  }
 
-      if (!stayResponse.ok) {
-        const errorDetails = await stayResponse.text();
-        console.error("Stay verification failed:", errorDetails);
-
-        return jsonResponse(
-          { error: "Unable to verify the selected accommodation." },
-          500
-        );
-      }
-
-      const stays = await stayResponse.json();
-
-      if (
-        !stays.length ||
-        stays[0].name !== stay_name.trim()
-      ) {
-        return jsonResponse(
-          { error: "This accommodation is no longer available." },
-          400
-        );
-      }
+  const stayResponse = await fetch(
+    `${SUPABASE_URL}/rest/v1/stays?id=eq.${encodeURIComponent(stay_id)}&slug=eq.${encodeURIComponent(stay_slug)}&published=eq.true&select=id,name,slug,destination,location`,
+    {
+      headers: {
+        apikey: SUPABASE_SERVICE_ROLE_KEY,
+        Authorization: `Bearer ${SUPABASE_SERVICE_ROLE_KEY}`,
+      },
     }
+  );
+
+  if (!stayResponse.ok) {
+    const errorDetails = await stayResponse.text();
+    console.error("Stay verification failed:", errorDetails);
+
+    return jsonResponse(
+      { error: "Unable to verify the selected accommodation." },
+      500
+    );
+  }
+
+  const stays = await stayResponse.json();
+
+  if (
+    !stays.length ||
+    stays[0].name !== stay_name.trim()
+  ) {
+    return jsonResponse(
+      { error: "This accommodation is no longer available." },
+      400
+    );
+  }
+
+  verifiedStay = stays[0];
+}
 
     const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -223,8 +230,10 @@ Deno.serve(async (req) => {
       budget: budget?.trim() || null,
       message: message?.trim() || null,
       stay_id: hasStay ? stay_id : null,
-      stay_name: hasStay ? stay_name.trim() : null,
-      stay_slug: hasStay ? stay_slug.trim() : null,
+stay_name: hasStay ? stay_name.trim() : null,
+stay_slug: hasStay ? stay_slug.trim() : null,
+stay_destination: verifiedStay?.destination ?? null,
+stay_location: verifiedStay?.location ?? null,
     };
 
     // Insert using the server-side service role key

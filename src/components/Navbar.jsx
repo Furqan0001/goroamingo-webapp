@@ -1,6 +1,15 @@
 
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
+import {
+  House,
+  CalendarDays,
+  BedDouble,
+  Users,
+  MessageCircle,
+} from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import "./Navbar.css";
 import "./Navbar.css";
 
 function Navbar() {
@@ -68,37 +77,67 @@ function Navbar() {
           <img src="/logo.png" alt="GoRoamingo" />
         </Link>
 
-        <ul className={`nav-links ${menuOpen ? "active" : ""}`}>
-          <li>
-            <Link to="/" onClick={closeMenu}>
-              Home
-            </Link>
-          </li>
+        <div className={`nav-drawer ${menuOpen ? "active" : ""}`}>
+  <div className="mobile-drawer-header">
+  <span className="drawer-title">MENU</span>
 
-          <li>
-            <Link to="/events" onClick={closeMenu}>
-              Events
-            </Link>
-          </li>
+  <button
+    className="drawer-close"
+    onClick={closeMenu}
+    aria-label="Close navigation"
+  >
+    ✕
+  </button>
+</div>
 
-          <li>
-  <Link to="/stays" onClick={closeMenu}>
-    Stays
-  </Link>
-</li>
+  <ul className="nav-links">
+  <li>
+    <Link to="/" onClick={closeMenu}>
+      <House size={19} strokeWidth={1.7} />
+      <span>Home</span>
+    </Link>
+  </li>
 
-          <li>
-            <Link to="/about-us" onClick={closeMenu}>
-              About Us
-            </Link>
-          </li>
+  <li>
+    <Link to="/events" onClick={closeMenu}>
+      <CalendarDays size={19} strokeWidth={1.7} />
+      <span>Events</span>
+    </Link>
+  </li>
 
-          <li>
-            <Link to="/#contact" onClick={closeMenu}>
-              Contact Us
-            </Link>
-          </li>
-        </ul>
+  <li>
+    <Link to="/stays" onClick={closeMenu}>
+      <BedDouble size={19} strokeWidth={1.7} />
+      <span>Stays</span>
+    </Link>
+  </li>
+
+  <li>
+    <Link to="/about-us" onClick={closeMenu}>
+      <Users size={19} strokeWidth={1.7} />
+      <span>About Us</span>
+    </Link>
+  </li>
+
+      <li>
+      <Link to="/#contact-form" onClick={closeMenu}>
+        <MessageCircle size={19} strokeWidth={1.7} />
+        <span>Contact Us</span>
+      </Link>
+    </li>
+</ul>
+
+<a
+  href="https://wa.me/919797168636"
+  className="drawer-whatsapp"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <FaWhatsapp size={21} />
+  <span>Chat with us on WhatsApp</span>
+</a>
+
+</div>
 
         <Link
           to="/explore-kashmir"
@@ -117,6 +156,24 @@ function Navbar() {
           {menuOpen ? "✕" : "☰"}
         </button>
       </div>
+      {menuOpen && (
+  <button
+    className="nav-overlay"
+    onClick={closeMenu}
+    aria-label="Close navigation"
+  />
+)}
+{isHome && !menuOpen && (
+  <a
+    href="https://wa.me/919541648458"
+    className="floating-whatsapp"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with GoRoamingo on WhatsApp"
+  >
+    <FaWhatsapp size={28} />
+  </a>
+)}
     </nav>
   );
 }

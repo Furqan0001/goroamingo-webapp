@@ -642,42 +642,32 @@
     font-size: 37px;
   }
 
-  .about-team-grid {
-    grid-template-columns: 1fr;
-    gap: 25px;
+    .about-team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .about-founder-portrait {
-    height: 390px;
+    height: auto;
+    aspect-ratio: 4 / 5;
   }
 
   .about-founder-info {
-    padding: 25px 23px 29px;
+    padding: 15px 13px 18px;
   }
 
   .about-founder-info h3 {
-    font-size: 27px;
-  }
-
-  .about-values {
-    padding: 76px 22px;
-  }
-
-  .about-values-heading {
-    margin-bottom: 38px;
-  }
-
-  .about-values-heading h2 {
-    font-size: 37px;
+    font-size: 19px;
+    line-height: 1.25;
   }
 
   .about-values-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
 
   .about-value-card {
-    padding: 30px 25px;
+    padding: 20px 15px;
   }
 
   .about-closing {
@@ -710,8 +700,39 @@
     padding-left: 18px;
   }
 
-  .about-founder-portrait {
-    height: 320px;
+   .about-founder-portrait {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-founder-info {
+    padding: 12px 10px 15px;
+  }
+
+  .about-founder-info h3 {
+    font-size: 17px;
+  }
+
+  .about-founder-role {
+    font-size: 11px;
+  }
+
+  .about-founder-expertise,
+  .about-founder-info p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .about-value-card {
+    padding: 17px 12px;
+  }
+
+  .about-value-card h3 {
+    font-size: 16px;
+  }
+
+  .about-value-card p {
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .about-closing h2 {

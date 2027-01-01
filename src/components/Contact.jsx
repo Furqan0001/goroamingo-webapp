@@ -59,7 +59,7 @@ function Contact() {
 
       const { data, error } = await supabase
         .from("stays")
-        .select("id, name, slug")
+        .select("id, name, slug, destination, location")
         .eq("slug", staySlug)
         .eq("published", true)
         .maybeSingle();
@@ -133,9 +133,11 @@ function Contact() {
       message: formData.get("message") || null,
 
       // Selected accommodation details, if applicable.
-      stay_id: stayContext?.id || null,
-      stay_name: stayContext?.name || null,
-      stay_slug: stayContext?.slug || null,
+     stay_id: stayContext?.id || null,
+stay_name: stayContext?.name || null,
+stay_slug: stayContext?.slug || null,
+stay_destination: stayContext?.destination || null,
+stay_location: stayContext?.location || null,
 
       turnstileToken,
     };
@@ -254,7 +256,7 @@ function Contact() {
 
           {/* Enquiry form */}
 
-          <div className="contact-form-wrapper">
+          <div className="contact-form-wrapper" id="contact-form">
             <div className="contact-form-heading">
               <h3>Tell us about your trip</h3>
               <p>

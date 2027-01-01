@@ -279,7 +279,7 @@ export default function AboutUs() {
             experience around you.
           </p>
 
-          <Link to="/#contact" className="about-closing-button">
+          <Link to="/#contact-form" className="about-closing-button">
             Plan your Kashmir trip <ArrowUpRight size={18} />
           </Link>
         </div>

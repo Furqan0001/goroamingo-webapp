@@ -131,7 +131,7 @@ function Hero() {
             stay with you forever. Discover Kashmir, your way.
           </p>
 
-          <a href="/#contact" className="hero-primary-btn">
+          <a href="/#contact-form" className="hero-primary-btn">
   Plan My Trip
   <ChevronRight size={18} />
 </a>

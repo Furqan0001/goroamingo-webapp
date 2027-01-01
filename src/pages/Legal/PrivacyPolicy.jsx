@@ -311,7 +311,7 @@ function PrivacyPolicy() {
                   Contact our team if you want to understand how your
                   information is handled or need to make a privacy request.
                 </p>
-                <Link to="/#contact">Contact GoRoamingo</Link>
+                <Link to="/#contact-form">Contact GoRoamingo</Link>
               </div>
             </div>
           </article>

@@ -300,7 +300,7 @@ export default function StayDetail() {
             )}
 
            <a
-  href={`/?stay=${encodeURIComponent(stay.slug)}#contact`}
+  href={`/?stay=${encodeURIComponent(stay.slug)}#contact-form`}
   className="stay-enquiry-button"
 >
   Enquire about this stay

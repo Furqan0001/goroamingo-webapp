@@ -277,28 +277,29 @@
     font-size: 14px;
   }
 
-  .build-trip-steps {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
+ .build-trip-steps {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
-  .build-trip-image {
-    height: 210px;
-  }
+.build-trip-image {
+  height: 125px;
+}
 
-  .build-trip-card-content {
-    padding: 23px 21px;
-  }
+.build-trip-card-content {
+  padding: 12px;
+}
 
-  .build-trip-card h3 {
-    font-size: 23px;
-  }
+.build-trip-card h3 {
+  font-size: 16px;
+  line-height: 1.35;
+}
 
-  .build-trip-description {
-    min-height: auto;
-    font-size: 14px;
-  }
-
+.build-trip-description {
+  min-height: auto;
+  font-size: 11px;
+  line-height: 1.55;
+}
   .build-trip-cta {
     align-items: flex-start;
     flex-direction: column;

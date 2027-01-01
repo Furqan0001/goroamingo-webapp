@@ -125,7 +125,7 @@ function Events() {
         <picture className="events-hero-picture">
           <source
             media="(max-width: 768px)"
-            srcSet="/images/events/mobile/hero-events-1-mobile.webp"
+            srcSet="/images/events/desktop/romantic.webp"
           />
           <img
             className="events-hero-image"

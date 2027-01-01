@@ -1162,3 +1162,31 @@
     letter-spacing: -2px;
   }
 }
+/* =========================================
+   GLOBAL HERO TYPOGRAPHY & ALIGNMENT
+========================================= */
+
+.explore-hero-content {
+  width: min(1200px, calc(100% - 48px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.explore-hero h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(42px, 5.4vw, 78px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+@media (max-width: 600px) {
+  .explore-hero-content {
+    width: calc(100% - 48px);
+  }
+
+  .explore-hero h1 {
+    font-size: clamp(38px, 9vw, 54px);
+    letter-spacing: -1.5px;
+  }
+}

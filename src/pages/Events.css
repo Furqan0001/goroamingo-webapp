@@ -1038,7 +1038,6 @@
   border: 1px solid var(--events-gold);
   border-radius: 3px;
   background: var(--events-gold);
-  color: #292820 !important;
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -1160,7 +1159,6 @@
     padding: 0 14px;
     gap: 8px;
     background: var(--events-gold);
-    color: #292820 !important;
     font-size: 10px;
   }
 
@@ -1494,5 +1492,39 @@
   .events-page .events-hero-content h1,
   .events-page .events-hero-content h1 span {
     font-size: 39px;
+  }
+}
+/* =========================================
+   GLOBAL HERO TYPOGRAPHY & ALIGNMENT
+========================================= */
+
+.events-page .events-hero-content {
+  width: min(1200px, calc(100% - 48px));
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.events-page .events-hero-content h1,
+.events-page .events-hero-content h1 span {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(42px, 5.4vw, 78px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+@media (max-width: 768px) {
+  .events-page .events-hero-content {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    margin: 0;
+  }
+
+  .events-page .events-hero-content h1,
+  .events-page .events-hero-content h1 span {
+    font-size: clamp(38px, 9vw, 54px);
+    letter-spacing: -1.5px;
   }
 }

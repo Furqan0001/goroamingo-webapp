@@ -586,3 +586,31 @@
 
   /* Keep the rest of your existing tablet styles */
 }
+/* =========================================
+   GLOBAL HERO TYPOGRAPHY & ALIGNMENT
+========================================= */
+
+.hero-content {
+  left: max(24px, calc((100% - 1200px) / 2));
+}
+
+.hero-content h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(42px, 5.4vw, 78px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+@media (max-width: 768px) {
+  .hero-content {
+    left: 24px;
+    right: 24px;
+    width: auto;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(38px, 9vw, 54px);
+    letter-spacing: -1.5px;
+  }
+}

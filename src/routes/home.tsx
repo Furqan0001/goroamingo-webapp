@@ -31,10 +31,9 @@ export async function loader({}: Route.LoaderArgs) {
     const { data: stays, error } = await supabaseAdmin
       .from("stays")
       .select(fields)
-      .eq("category", "luxury")
       .eq("featured", true)
       .order("name")
-      .limit(3);
+      .limit(4);
 
     if (error) {
       console.error("Featured stays failed:", error);
@@ -49,11 +48,10 @@ export async function loader({}: Route.LoaderArgs) {
   const { data: stays, error } = await supabase
     .from("stays")
     .select(fields)
-    .eq("category", "luxury")
     .eq("featured", true)
     .eq("published", true)
     .order("name")
-    .limit(3);
+    .limit(4);
 
   if (error) {
     console.error("Featured stays failed:", error);

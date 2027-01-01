@@ -285,17 +285,6 @@ function Contact() {
                 </p>
               )}
 
-              {submitMessage && (
-                <p
-                  role="status"
-                  style={{
-                    color: submitError ? "#DC2626" : "#15803D",
-                    marginBottom: "16px",
-                  }}
-                >
-                  {submitMessage}
-                </p>
-              )}
 
               <div className="contact-field-row">
                 <div className="contact-field">
@@ -465,7 +454,20 @@ function Contact() {
                     : "Send Enquiry"}
                 </span>
                 {!isSubmitting && <ArrowUpRight size={20} />}
-              </button>
+                           </button>
+
+              {submitMessage && (
+                <p
+                  role="status"
+                  style={{
+                    color: submitError ? "#DC2626" : "#15803D",
+                    marginTop: "14px",
+                    marginBottom: "0",
+                  }}
+                >
+                  {submitMessage}
+                </p>
+              )}
 
               <p className="contact-form-footnote">
                 Your journey starts here. We'll use these details to

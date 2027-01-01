@@ -1073,25 +1073,73 @@
   }
 
   .stays-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
-  .stay-card-image {
-    height: 245px;
-  }
+.stay-card {
+  border-radius: 8px;
+}
 
-  .stay-card-info {
-    padding: 21px;
-  }
+.stay-card-image {
+  aspect-ratio: 4 / 3;
+}
 
-  .stay-card-info h3 {
-    font-size: 23px;
-  }
+.stay-featured {
+  top: 8px;
+  left: 8px;
+  padding: 5px 7px;
+  font-size: 8px;
+}
 
-  .stay-card-info > p {
-    margin-bottom: 20px;
-  }
+.stay-card-info {
+  padding: 12px;
+}
+
+.stay-card-meta {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 9px;
+}
+
+.stay-card-location {
+  font-size: 9px;
+}
+
+.stay-card-type {
+  padding: 4px 6px;
+  font-size: 8px;
+}
+
+.stay-card-info h3 {
+  margin-bottom: 7px;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.stay-card-info > p {
+  margin-bottom: 12px;
+  font-size: 11px;
+  line-height: 1.55;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.stay-price-enquiry {
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.stay-card-price {
+  min-width: 0;
+}
+
+.stay-card-price strong {
+  font-size: 10px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
 
   .stay-destination-empty {
     align-items: flex-start;
@@ -1232,10 +1280,7 @@
     grid-template-columns: 1fr;
   }
 
-  .stay-card-bottom {
-    align-items: flex-start;
-    flex-direction: column;
-  }
+
 
   .stay-amenities {
     grid-template-columns: 1fr;
@@ -1243,5 +1288,34 @@
 
   .stay-gallery {
     height: 250px;
+  }
+}
+
+/* =========================================
+   GLOBAL HERO TYPOGRAPHY & ALIGNMENT
+========================================= */
+
+.stays-hero {
+  padding-left: max(24px, calc((100vw - 1200px) / 2));
+  padding-right: max(24px, calc((100vw - 1200px) / 2));
+}
+
+.stays-hero h1 {
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(42px, 5.4vw, 78px);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+@media (max-width: 700px) {
+  .stays-hero {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .stays-hero h1 {
+    font-size: clamp(38px, 9vw, 54px);
+    letter-spacing: -1.5px;
   }
 }

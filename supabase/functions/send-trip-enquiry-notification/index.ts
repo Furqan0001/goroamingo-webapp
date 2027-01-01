@@ -77,6 +77,13 @@ Deno.serve(async (req) => {
     const message = escapeHtml(
       enquiry.message || "No additional message provided."
     );
+    const stayName = enquiry.stay_name
+  ? escapeHtml(enquiry.stay_name)
+  : null;
+
+const staySlug = enquiry.stay_slug
+  ? escapeHtml(enquiry.stay_slug)
+  : null;
 
     const html = `
 <!DOCTYPE html>
@@ -196,7 +203,37 @@ Deno.serve(async (req) => {
               </table>
             </td>
           </tr>
+<!-- Selected Accommodation -->
+${stayName ? `
+<tr>
+  <td style="padding:28px 35px 8px;">
+    <p style="margin:0 0 15px; color:#a48754; font-size:10px; letter-spacing:2px; text-transform:uppercase;">
+      03 — Selected Accommodation
+    </p>
 
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:#f8f7f3;">
+      <tr>
+        <td style="padding:14px 16px; color:#888277; font-size:12px;">
+          Property
+        </td>
+        <td style="padding:14px 16px; color:#292720; font-size:13px; font-weight:bold;">
+          ${stayName}
+        </td>
+      </tr>
+      ${staySlug ? `
+      <tr>
+        <td style="padding:14px 16px; color:#888277; font-size:12px;">
+          Property Slug
+        </td>
+        <td style="padding:14px 16px; color:#292720; font-size:13px;">
+          ${staySlug}
+        </td>
+      </tr>
+      ` : ""}
+    </table>
+  </td>
+</tr>
+` : ""}
           <!-- Message -->
           <tr>
             <td style="padding:28px 35px 34px;">
@@ -272,6 +309,12 @@ Arrival Date: ${enquiry.start_date}
 Departure Date: ${enquiry.end_date}
 Travellers: ${enquiry.travellers}
 Budget: ${enquiry.budget || "Not specified"}
+
+${enquiry.stay_name ? `
+SELECTED ACCOMMODATION
+Property: ${enquiry.stay_name}
+Property Slug: ${enquiry.stay_slug || "Not provided"}
+` : ""}
 
 TRAVELLER'S MESSAGE
 ${enquiry.message || "No additional message provided."}

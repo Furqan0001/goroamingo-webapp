@@ -41,6 +41,7 @@ function About() {
               src="images/hero/dal-lake.webp"
               alt="Beautiful landscape of Kashmir"
               loading="lazy"
+              decoding="async"
             />
 
             <div className="about-image-caption">

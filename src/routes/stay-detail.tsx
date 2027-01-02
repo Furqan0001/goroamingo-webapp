@@ -18,48 +18,63 @@ type StayRoom = {
   capacity?: number | null;
 };
 export async function loader({ params }: Route.LoaderArgs) {
-  let stay;
-  let error;
+  const selectFields = `
+    id,
+    name,
+    slug,
+    location,
+    destination,
+    stay_type,
+    description,
+    cover_image,
+    gallery,
+    amenities,
+    room_types,
+    starting_price,
+    stay_reviews!stay_reviews_stay_id_fkey (
+      id,
+      guest_name,
+      rating,
+      review_text,
+      created_at
+    )
+  `;
+
+  let result;
 
   if (import.meta.env.DEV) {
     const { supabaseAdmin } = await import(
       "../lib/supabase-admin.server"
     );
 
-    const result = await supabaseAdmin
+    result = await supabaseAdmin
       .from("stays")
-      .select("*")
+      .select(selectFields)
       .eq("slug", params.slug)
       .single();
-
-    stay = result.data;
-    error = result.error;
   } else {
-    const result = await supabase
+    result = await supabase
       .from("stays")
-      .select("*")
+      .select(selectFields)
       .eq("slug", params.slug)
       .eq("published", true)
       .single();
-
-    stay = result.data;
-    error = result.error;
   }
 
-  if (error || !stay) {
-    console.error("Stay lookup failed:", error);
+  if (result.error || !result.data) {
+    console.error("Stay lookup failed:", result.error);
     throw new Response("Stay not found", { status: 404 });
   }
 
-  const { data: reviews } = await supabase
-    .from("stay_reviews")
-    .select("*")
-    .eq("stay_id", stay.id)
-    .order("created_at", { ascending: false });
+  const { stay_reviews, ...stay } = result.data;
 
   return {
     stay,
-    reviews: reviews ?? [],
+    reviews: (stay_reviews ?? []).sort(
+      (a, b) =>
+        new Date(b.created_at).getTime() -
+        new Date(a.created_at).getTime()
+    ),
   };
 }
 
@@ -132,7 +147,7 @@ export default function StayDetail() {
   return (
     <main className="stay-detail-page">
       <div className="stay-detail-container">
-        <Link to={returnTo} className="stay-back-link">
+        <Link to={returnTo} prefetch="intent" className="stay-back-link">
           <ArrowLeft size={16} />
           Back to all stays
         </Link>
@@ -140,7 +155,7 @@ export default function StayDetail() {
         <nav className="stay-breadcrumbs" aria-label="Breadcrumb">
           <Link to="/">Home</Link>
           <span>/</span>
-          <Link to={returnTo}>Stays</Link>
+          <Link to={returnTo} prefetch="intent">Stays</Link>
           <span>/</span>
           <span>{stay.name}</span>
         </nav>
@@ -183,6 +198,7 @@ export default function StayDetail() {
                   src={image}
                   alt={`${stay.name} property photo ${index + 1}`}
                   loading={index === 0 ? "eager" : "lazy"}
+                  decoding="async"
                 />
               </div>
             ))}

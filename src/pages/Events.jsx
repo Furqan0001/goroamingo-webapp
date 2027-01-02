@@ -218,6 +218,7 @@ function Events() {
                 src={occasion.image}
                 alt={occasion.title}
                 loading="lazy"
+                decoding="async"
               />
 
               <div className="events-category-overlay" />

@@ -1,7 +1,7 @@
 
 .event-enquiry {
   padding: 105px 32px;
-  background: #f3f7f6;
+  background: #f8fafa;
   scroll-margin-top: 82px;
 }
 
@@ -15,7 +15,7 @@
 .event-enquiry-eyebrow {
   display: block;
   margin-bottom: 17px;
-  color: #006b70;
+  color: #111111;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -24,7 +24,7 @@
 
 .event-enquiry-content h2 {
   margin: 0 0 18px;
-  color: #102a36;
+  color: #111111;
   font-family: "Playfair Display", serif;
   font-size: clamp(36px, 4vw, 48px);
   font-weight: 400;
@@ -35,7 +35,7 @@
 .event-enquiry-content > p {
   max-width: 590px;
   margin: 0 auto 48px;
-  color: #526675;
+  color: #666666;
   font-size: 15px;
   line-height: 1.8;
   text-align: center;
@@ -72,7 +72,7 @@
   display: flex;
   align-items: center;
   min-height: 18px;
-  color: #29414d;
+  color: #333333;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
@@ -87,7 +87,7 @@
   width: 100%;
   min-width: 0;
   padding: 13px 14px;
-  color: #102a36;
+  color: #111111;
   background: #f8fafb;
   border: 1px solid #dce5e8;
   border-radius: 7px;
@@ -110,8 +110,8 @@
 .event-form-group input:focus,
 .event-form-group select:focus,
 .event-form-group textarea:focus {
-  border-color: #006b70;
-  box-shadow: 0 0 0 3px rgba(0, 107, 112, 0.1);
+  border-color: #111111;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.08);
 }
 
 /* Placeholder */
@@ -186,7 +186,7 @@
 }
 
 .event-enquiry-form button:hover:not(:disabled) {
-  background: #073b3a;
+  background: #333333;
   transform: translateY(-2px);
 }
 

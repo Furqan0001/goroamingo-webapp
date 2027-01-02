@@ -36,12 +36,14 @@ function ExperienceDetail() {
     />
 
       {/* Hero */}
-      
+
 <section className="detail-hero">
   <img
     className="detail-hero-image"
     src={experience.heroImage.src}
     alt={experience.heroImage.alt}
+    fetchPriority="high"
+    decoding="async"
   />
 
   <div className="detail-hero-overlay" />
@@ -106,12 +108,13 @@ function ExperienceDetail() {
               <div
                 className={`detail-gallery-item gallery-item-${index + 1}`}
                 key={image.src}
-                style={{
-                  backgroundImage: `linear-gradient(180deg, transparent 35%, rgba(0,0,0,.65)), url("${image.src}")`,
-                }}
-                role="img"
-                aria-label={image.alt}
               >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="gallery-number">
                   0{index + 1}
                 </span>

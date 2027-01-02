@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import "./Navbar.css";
-import "./Navbar.css";
 
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,8 +72,8 @@ function Navbar() {
       `}
     >
       <div className="nav-container">
-        <Link to="/" className="nav-logo" onClick={closeMenu}>
-          <img src="/logo.png" alt="GoRoamingo" />
+        <Link prefetch="intent" to="/" className="nav-logo" onClick={closeMenu}>
+          <img src="/logo.webp" alt="GoRoamingo" />
         </Link>
 
         <div className={`nav-drawer ${menuOpen ? "active" : ""}`}>
@@ -92,35 +91,35 @@ function Navbar() {
 
   <ul className="nav-links">
   <li>
-    <Link to="/" onClick={closeMenu}>
+    <Link prefetch="intent" to="/" onClick={closeMenu}>
       <House size={19} strokeWidth={1.7} />
       <span>Home</span>
     </Link>
   </li>
 
   <li>
-    <Link to="/events" onClick={closeMenu}>
+    <Link prefetch="intent" to="/events" onClick={closeMenu}>
       <CalendarDays size={19} strokeWidth={1.7} />
       <span>Events</span>
     </Link>
   </li>
 
   <li>
-    <Link to="/stays" onClick={closeMenu}>
+    <Link prefetch="intent" to="/stays" onClick={closeMenu}>
       <BedDouble size={19} strokeWidth={1.7} />
       <span>Stays</span>
     </Link>
   </li>
 
   <li>
-    <Link to="/about-us" onClick={closeMenu}>
+    <Link prefetch="intent" to="/about-us" onClick={closeMenu}>
       <Users size={19} strokeWidth={1.7} />
       <span>About Us</span>
     </Link>
   </li>
 
       <li>
-      <Link to="/#contact-form" onClick={closeMenu}>
+      <Link prefetch="intent" to="/#contact-form" onClick={closeMenu}>
         <MessageCircle size={19} strokeWidth={1.7} />
         <span>Contact Us</span>
       </Link>
@@ -139,7 +138,7 @@ function Navbar() {
 
 </div>
 
-        <Link
+        <Link prefetch="intent"
           to="/explore-kashmir"
           className="nav-button"
           onClick={closeMenu}
@@ -165,7 +164,7 @@ function Navbar() {
 )}
 {isHome && !menuOpen && (
   <a
-    href="https://wa.me/919541648458"
+    href="https://wa.me/919797168636"
     className="floating-whatsapp"
     target="_blank"
     rel="noopener noreferrer"

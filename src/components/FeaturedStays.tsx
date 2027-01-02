@@ -60,6 +60,7 @@ export default function FeaturedStays({
                     src={stay.cover_image}
                     alt={`${stay.name} in ${stay.destination}`}
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="home-stay-image-placeholder">

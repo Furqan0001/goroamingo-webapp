@@ -32,7 +32,7 @@ const DESTINATIONS = [
 export async function loader({}: Route.LoaderArgs) {
   let query = supabase
     .from("stays")
-    .select("*")
+    .select("id, name, slug, location, destination, stay_type, description, cover_image, featured, starting_price, currency, category")
     .eq("category", "luxury")
     .order("featured", { ascending: false });
 
@@ -43,7 +43,7 @@ export async function loader({}: Route.LoaderArgs) {
 
     const { data: stays, error } = await supabaseAdmin
       .from("stays")
-      .select("*")
+      .select("id, name, slug, location, destination, stay_type, description, cover_image, featured, starting_price, currency, category")
       .eq("category", "luxury")
       .order("featured", { ascending: false });
 
@@ -113,6 +113,7 @@ function StayCard({ stay, returnTo }: { stay: Stay; returnTo: string }) {
             src={stay.cover_image}
             alt={`${stay.name} in ${stay.destination}`}
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <div className="stay-image-placeholder">

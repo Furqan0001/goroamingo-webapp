@@ -59,7 +59,7 @@ function Footer() {
           <div className="footer-brand">
   <Link to="/" className="footer-logo">
     <img
-      src="/logo.png"
+      src="/logo.webp"
       alt="GoRoamingo"
       className="footer-logo-image"
     />

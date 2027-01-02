@@ -8,9 +8,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
-import { Turnstile } from "@marsidev/react-turnstile";
 import "./Contact.css";
-import { supabase } from "../lib/superbase.js";
 
 function formatDateForInput(date) {
   const year = date.getFullYear();
@@ -44,6 +42,41 @@ function Contact() {
   const [stayContextError, setStayContextError] = React.useState(false);
 
   const turnstileRef = React.useRef(null);
+  const turnstileWrapperRef = React.useRef(null);
+  const [TurnstileComponent, setTurnstileComponent] = React.useState(null);
+
+  // Load Turnstile only when the verification area approaches the viewport.
+  React.useEffect(() => {
+    const target = turnstileWrapperRef.current;
+    if (!target || TurnstileComponent) return;
+
+    let cancelled = false;
+
+    const observer = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+
+        observer.disconnect();
+
+        try {
+          const module = await import("@marsidev/react-turnstile");
+          if (!cancelled) {
+            setTurnstileComponent(() => module.Turnstile);
+          }
+        } catch (error) {
+          console.error("Unable to load Turnstile:", error);
+        }
+      },
+      { rootMargin: "500px 0px" }
+    );
+
+    observer.observe(target);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [TurnstileComponent]);
 
   // Read the selected stay from the URL and verify it against Supabase.
   React.useEffect(() => {
@@ -57,25 +90,35 @@ function Contact() {
     const loadStay = async () => {
       setStayContextLoading(true);
 
-      const { data, error } = await supabase
-        .from("stays")
-        .select("id, name, slug, destination, location")
-        .eq("slug", staySlug)
-        .eq("published", true)
-        .maybeSingle();
+      try {
+        const { supabase } = await import("../lib/superbase.js");
 
-      if (cancelled) return;
+        const { data, error } = await supabase
+          .from("stays")
+          .select("id, name, slug, destination, location")
+          .eq("slug", staySlug)
+          .eq("published", true)
+          .maybeSingle();
 
-      if (error || !data) {
+        if (cancelled) return;
+
+        if (error || !data) {
+          console.error("Unable to load selected stay:", error);
+          setStayContextError(true);
+          setStayContext(null);
+        } else {
+          setStayContext(data);
+          setStayContextError(false);
+        }
+      } catch (error) {
+        if (cancelled) return;
+
         console.error("Unable to load selected stay:", error);
         setStayContextError(true);
         setStayContext(null);
-      } else {
-        setStayContext(data);
-        setStayContextError(false);
+      } finally {
+        if (!cancelled) setStayContextLoading(false);
       }
-
-      setStayContextLoading(false);
     };
 
     loadStay();
@@ -143,6 +186,8 @@ stay_location: stayContext?.location || null,
     };
 
     try {
+      const { supabase } = await import("../lib/superbase.js");
+
       const { data, error } = await supabase.functions.invoke(
         "submit-trip-enquiry",
         {
@@ -430,14 +475,19 @@ stay_location: stayContext?.location || null,
 
               {/* Cloudflare Turnstile verification */}
 
-              <div className="turnstile-wrapper">
-                <Turnstile
-                  ref={turnstileRef}
-                  siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
-                  onSuccess={(token) => setTurnstileToken(token)}
-                  onExpire={() => setTurnstileToken("")}
-                  onError={() => setTurnstileToken("")}
-                />
+              <div
+                className="turnstile-wrapper"
+                ref={turnstileWrapperRef}
+              >
+                {TurnstileComponent && (
+                  <TurnstileComponent
+                    ref={turnstileRef}
+                    siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                    onSuccess={(token) => setTurnstileToken(token)}
+                    onExpire={() => setTurnstileToken("")}
+                    onError={() => setTurnstileToken("")}
+                  />
+                )}
               </div>
 
               <button

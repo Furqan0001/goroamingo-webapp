@@ -12,7 +12,7 @@
 }
 
 .event-process-heading span {
-  color: #b08d57;
+  color: #111111;
   font-size: 11px;
   letter-spacing: 3px;
   font-weight: 600;
@@ -22,7 +22,7 @@
   font-family: Georgia, serif;
   font-size: clamp(30px, 4vw, 46px);
   font-weight: 400;
-  color: #252820;
+  color: #252525;
   line-height: 1.2;
   margin: 18px 0;
 }
@@ -47,7 +47,7 @@
   left: 12.5%;
   right: 12.5%;
   height: 1px;
-  background: #d8cbb7;
+  background: #d1d5db;
 }
 
 .event-process-step {
@@ -59,10 +59,10 @@
 .event-process-number {
   width: 58px;
   height: 58px;
-  border: 1px solid #c5a675;
+  border: 1px solid #111111;
   border-radius: 50%;
   background: #f8f6f1;
-  color: #a17c48;
+  color: #111111;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -75,13 +75,13 @@
 }
 
 .event-process-step:hover .event-process-number {
-  background: #a17c48;
+  background: #111111;
   color: white;
   transform: translateY(-5px);
 }
 
 .event-process-step h3 {
-  color: #292b27;
+  color: #292929;
   font-family: Georgia, serif;
   font-size: 20px;
   font-weight: 500;
@@ -190,5 +190,53 @@
 }
 
 .event-enquiry-form button:disabled:hover {
-  background: #292c26;
+  background: #111111;
+}
+/* Consistent mobile layout */
+@media (max-width: 600px) {
+  .event-process {
+    padding: 70px 22px;
+  }
+
+  .event-process-heading {
+    padding: 0;
+    margin-bottom: 35px;
+  }
+
+  .event-process-heading h2 {
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.2;
+  }
+
+  .event-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    padding: 0;
+    gap: 32px 14px;
+    overflow: visible;
+  }
+
+  .event-process-grid::before {
+    display: none;
+  }
+
+  .event-process-step {
+    min-width: 0;
+    padding: 0 5px;
+  }
+
+  .event-process-number {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 15px;
+  }
+
+  .event-process-step h3 {
+    font-size: 16px;
+  }
+
+  .event-process-step p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
 }

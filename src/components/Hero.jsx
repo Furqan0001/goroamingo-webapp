@@ -5,6 +5,7 @@ import {
   ChevronLeft,
   ArrowUpRight,
 } from "lucide-react";
+import { Link } from "react-router";
 import "./Hero.css";
 
 const slides = [
@@ -51,6 +52,7 @@ const experiences = [
 
 function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
+  const [secondarySlidesReady, setSecondarySlidesReady] = useState(false);
   const experienceViewportRef = useRef(null);
 
   useEffect(() => {
@@ -101,13 +103,28 @@ function Hero() {
       <section className="hero" id="home">
         <div className="hero-background">
           {slides.map((image, index) => (
-            <div
-              key={image}
-              className={`hero-slide ${
-                activeSlide === index ? "active" : ""
-              }`}
-              style={{ backgroundImage: `url("${image}")` }}
-            />
+            (index === 0 || secondarySlidesReady) && (
+              <div
+                key={image}
+                className={`hero-slide ${
+                  activeSlide === index ? "active" : ""
+                }`}
+              >
+                <img
+                  src={image}
+                  alt=""
+                  aria-hidden="true"
+                  loading={index === 0 ? "eager" : "lazy"}
+                  fetchPriority={index === 0 ? "high" : "low"}
+                  decoding="async"
+                  onLoad={
+                    index === 0
+                      ? () => setSecondarySlidesReady(true)
+                      : undefined
+                  }
+                />
+              </div>
+            )
           ))}
         </div>
 
@@ -131,10 +148,10 @@ function Hero() {
             stay with you forever. Discover Kashmir, your way.
           </p>
 
-          <a href="/#contact-form" className="hero-primary-btn">
+          <Link prefetch="intent" to="/#contact-form" className="hero-primary-btn">
   Plan My Trip
   <ChevronRight size={18} />
-</a>
+</Link>
         </div>
 
         {/* Desktop experience carousel */}
@@ -170,21 +187,23 @@ function Hero() {
           >
             <div className="hero-experiences-grid">
               {experiences.map((experience) => (
-                <a
-                  href={experience.link}
+                <Link
+                  prefetch="intent"
+                  to={experience.link}
                   className="hero-experience-card"
                   key={experience.title}
                 >
                   <img
                     src={experience.image}
                     alt={experience.title}
+                    decoding="async"
                   />
 
                   <div className="hero-experience-info">
                     <span>{experience.title}</span>
                     <ArrowUpRight size={18} />
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -228,21 +247,24 @@ function Hero() {
 
         <div className="mobile-experiences-grid">
           {experiences.map((experience) => (
-            <a
-              href={experience.link}
+            <Link
+              prefetch="intent"
+              to={experience.link}
               className="mobile-experience-card"
               key={experience.title}
             >
               <img
                 src={experience.image}
                 alt={experience.title}
+                loading="lazy"
+                decoding="async"
               />
 
               <div className="mobile-experience-info">
                 <span>{experience.title}</span>
                 <ArrowUpRight size={18} />
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </section>

@@ -43,6 +43,8 @@ return (
           src={place.heroImage}
           alt={place.name}
           className="place-hero-image"
+          fetchPriority="high"
+          decoding="async"
         />
 
         <div className="place-hero-overlay" />
@@ -139,7 +141,12 @@ return (
             {place.activities.map((activity, index) => (
               <article className="place-activity-card" key={index}>
                 <div className="place-activity-image">
-                  <img src={activity.image} alt={activity.title} />
+                  <img
+                    src={activity.image}
+                    alt={activity.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
 
                 <div className="place-activity-content">
@@ -157,7 +164,12 @@ return (
       <section className="place-history section-padding">
         <div className="place-container place-history-grid">
           <div className="place-history-image">
-            <img src={place.historyImage} alt={`${place.name} heritage`} />
+            <img
+              src={place.historyImage}
+              alt={`${place.name} heritage`}
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
           <div className="place-history-content">
@@ -186,7 +198,12 @@ return (
           <div className="place-nearby-grid">
             {place.nearby.map((item, index) => (
               <article className="place-nearby-card" key={index}>
-                <img src={item.image} alt={item.name} />
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div>
                   <h3>{item.name}</h3>
                   <p>{item.description}</p>

@@ -65,6 +65,8 @@ export default function AboutUs() {
           className="about-hero-image"
           src="/images/hero/desktop/dal-lake.webp"
           alt="Dal Lake in Kashmir"
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="about-hero-overlay" />
 
@@ -100,6 +102,7 @@ export default function AboutUs() {
             src="/images/hero/desktop/pahalgam.webp"
             alt="Mountain scenery in Pahalgam"
             loading="lazy"
+            decoding="async"
           />
 
           <div className="about-image-note">
@@ -196,6 +199,7 @@ export default function AboutUs() {
                   src={founder.image}
                   alt={founder.name}
                   loading="lazy"
+                  decoding="async"
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                     event.currentTarget.nextElementSibling.style.display = "grid";

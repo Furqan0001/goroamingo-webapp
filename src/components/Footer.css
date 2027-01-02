@@ -446,3 +446,136 @@
     gap: 12px;
   }
 }
+/* Compact mobile footer */
+@media (max-width: 600px) {
+  .footer {
+    padding: 38px 22px 18px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    padding-bottom: 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+
+  .footer-logo {
+    margin-bottom: 10px;
+  }
+
+  .footer-logo-image {
+    width: 155px;
+  }
+
+  .footer-description {
+    font-size: 12px;
+    line-height: 1.65;
+    margin-bottom: 13px;
+  }
+
+  .footer-socials {
+    gap: 8px;
+  }
+
+  .footer-socials a {
+    width: 32px;
+    height: 32px;
+  }
+
+  .footer-socials a svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .footer-column h3 {
+    font-size: 13px;
+    margin: 0 0 12px;
+  }
+
+  .footer-column li {
+    margin-bottom: 8px;
+  }
+
+  .footer-column li a {
+    font-size: 12px;
+  }
+
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .footer-contact-item {
+    margin-bottom: 9px;
+    font-size: 12px;
+  }
+
+  .footer-contact-cta {
+    margin-top: 2px;
+  }
+
+  .footer-cta {
+    gap: 13px;
+    padding: 17px;
+    margin-bottom: 20px;
+    border-radius: 9px;
+  }
+
+  .footer-cta h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 5px;
+  }
+
+  .footer-cta p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .footer-cta-button {
+    width: auto;
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px 15px;
+    padding-top: 15px;
+  }
+
+  .footer-bottom p {
+    width: 100%;
+    font-size: 11px;
+  }
+
+  .footer-legal-links {
+    gap: 12px;
+  }
+
+  .footer-legal-links a,
+  .footer-back-top {
+    font-size: 11px;
+  }
+}
+
+/* Keep two columns on smaller phones too */
+@media (max-width: 360px) {
+  .footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+
+  .footer-brand,
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
+}

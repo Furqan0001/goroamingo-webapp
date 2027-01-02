@@ -1,7 +1,5 @@
 
-import { useState, useRef } from "react";
-import { Turnstile } from "@marsidev/react-turnstile";
-import { supabase } from "../../lib/superbase.js";
+import React, { useState, useRef } from "react";
 import "./EventEnquiry.css";
 
 function EventEnquiry() {
@@ -11,6 +9,42 @@ function EventEnquiry() {
   const [turnstileToken, setTurnstileToken] = useState("");
 
   const turnstileRef = useRef(null);
+  const turnstileWrapperRef = useRef(null);
+  const [TurnstileComponent, setTurnstileComponent] = useState(null);
+
+  // Load Turnstile only when the verification area approaches the viewport.
+  React.useEffect(() => {
+    const target = turnstileWrapperRef.current;
+    if (!target || TurnstileComponent) return;
+
+    let cancelled = false;
+
+    const observer = new IntersectionObserver(
+      async (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+
+        observer.disconnect();
+
+        try {
+          const module = await import("@marsidev/react-turnstile");
+          if (!cancelled) {
+            setTurnstileComponent(() => module.Turnstile);
+          }
+        } catch (error) {
+          console.error("Unable to load Turnstile:", error);
+          setSubmitError(true);
+        }
+      },
+      { rootMargin: "500px 0px" }
+    );
+
+    observer.observe(target);
+
+    return () => {
+      cancelled = true;
+      observer.disconnect();
+    };
+  }, [TurnstileComponent]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -40,6 +74,8 @@ function EventEnquiry() {
     };
 
     try {
+      const { supabase } = await import("../../lib/superbase.js");
+
       const { data, error } = await supabase.functions.invoke(
         "submit-event-enquiry",
         {
@@ -213,17 +249,22 @@ function EventEnquiry() {
             />
           </div>
 
-          <div className="event-turnstile">
-            <Turnstile
-              ref={turnstileRef}
-              siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
-              onSuccess={(token) => {
-                setTurnstileToken(token);
-                setSubmitError(false);
-              }}
-              onExpire={() => setTurnstileToken("")}
-              onError={() => setTurnstileToken("")}
-            />
+          <div
+            className="event-turnstile"
+            ref={turnstileWrapperRef}
+          >
+            {TurnstileComponent && (
+              <TurnstileComponent
+                ref={turnstileRef}
+                siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY}
+                onSuccess={(token) => {
+                  setTurnstileToken(token);
+                  setSubmitError(false);
+                }}
+                onExpire={() => setTurnstileToken("")}
+                onError={() => setTurnstileToken("")}
+              />
+            )}
           </div>
 
           {submitError && (

@@ -16,7 +16,7 @@ const steps = [
     title: "Choose your experiences",
     description:
       "Select the things you want to experience in Kashmir. Combine your interests to shape your ideal trip.",
-    image: "/images/build-trip/choose-experiences.jpg",
+    image: "/images/build-trip/choose-experiences.webp",
     imageAlt: "Traveller exploring a scenic Kashmir landscape",
     details: ["Travel", "Stays", "Adventure", "Food", "Culture"],
   },
@@ -26,7 +26,7 @@ const steps = [
     title: "Tell us your travel plans",
     description:
       "Share your travel dates, group size and approximate budget so we can understand your needs.",
-    image: "/images/build-trip/travel-plans.jpg",
+    image: "/images/build-trip/travel-plans.webp",
     imageAlt: "Travel planning with a map and notebook",
     details: ["Travel dates", "Travellers", "Your budget"],
   },
@@ -36,7 +36,7 @@ const steps = [
     title: "We get to work",
     description:
       "Our team receives your request, reviews your preferences and starts planning your trip.",
-    image: "/images/build-trip/request-received.jpg",
+    image: "/images/build-trip/request-received.webp",
     imageAlt: "Travel planner reviewing a trip itinerary",
     details: ["Request received", "Preferences reviewed"],
   },
@@ -46,7 +46,7 @@ const steps = [
     title: "Receive your custom trip",
     description:
       "Get a personalised itinerary and a clear quotation built around your interests and budget.",
-    image: "/images/build-trip/custom-itinerary.jpg",
+    image: "/images/build-trip/custom-itinerary.webp",
     imageAlt: "Beautiful Kashmir travel destination and itinerary",
     details: ["Custom itinerary", "Trip quotation"],
   },
@@ -81,7 +81,14 @@ function BuildYourTrip() {
               
 <article className="build-trip-card" key={step.number}>
   <div className="build-trip-image">
-    <img src={step.image} alt={step.imageAlt} loading="lazy" />
+    <img
+      src={step.image}
+      alt={step.imageAlt}
+      width="900"
+      height="600"
+      loading="lazy"
+      decoding="async"
+    />
 
     
 

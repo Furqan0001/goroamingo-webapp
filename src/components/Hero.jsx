@@ -52,7 +52,6 @@ const experiences = [
 
 function Hero() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const [secondarySlidesReady, setSecondarySlidesReady] = useState(false);
   const experienceViewportRef = useRef(null);
 
   useEffect(() => {
@@ -103,8 +102,7 @@ function Hero() {
       <section className="hero" id="home">
         <div className="hero-background">
           {slides.map((image, index) => (
-            (index === 0 || secondarySlidesReady) && (
-              <div
+            <div
                 key={image}
                 className={`hero-slide ${
                   activeSlide === index ? "active" : ""
@@ -114,17 +112,11 @@ function Hero() {
                   src={image}
                   alt=""
                   aria-hidden="true"
-                  loading={index === 0 ? "eager" : "lazy"}
+                  loading="eager"
                   fetchPriority={index === 0 ? "high" : "low"}
                   decoding="async"
-                  onLoad={
-                    index === 0
-                      ? () => setSecondarySlidesReady(true)
-                      : undefined
-                  }
                 />
               </div>
-            )
           ))}
         </div>
 
